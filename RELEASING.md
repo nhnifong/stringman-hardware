@@ -11,7 +11,7 @@ Releasing `arpeggio-1.1`, for example:
    contains what's being released.
 
 2. **Update `hardware.toml`.** Set `version = "1.1"` and
-   `onshape.version_id`, remove `onshape.version_name` (new versions are named
+   `onshape.version_id`, set `docs_patch = 0`, remove `onshape.version_name` (new versions are named
    like the tag), and update the `[[stl]]` and `[[step]]` lists for any parts
    that were added, removed, renamed or moved to another part studio. Fill in every `TODO`. Set `pcbs.ref` and
    `firmware.nf_robot_min` if they changed.
@@ -48,3 +48,23 @@ Releasing `arpeggio-1.1`, for example:
 
 8. **Point the website at it** by bumping the pinned hardware tag in the
    website repo.
+
+## Fixing the guides of a released version
+
+When only the docs change, not the hardware, release `arpeggio-1.0.1`:
+
+1. If `main` already describes a newer version, work on a branch from the
+   version's latest tag: `git switch -c arpeggio-1.0.x arpeggio-1.0`.
+2. Edit `docs/`, add 1 to `docs_patch` in `hardware.toml` (leave `version`
+   alone), and add a `## arpeggio-1.0.1` section to `CHANGELOG.md`.
+3. Check, commit, tag and push the branch and the tag:
+
+       python tools/check.py --tag arpeggio-1.0.1
+       git commit -am "Arpeggio 1.0.1 docs"
+       git tag arpeggio-1.0.1
+       git push origin HEAD arpeggio-1.0.1
+
+   The check fails if `cad/`, `print/`, `parts.csv` or anything else in
+   `hardware.toml` differs from `arpeggio-1.0`. CI publishes a release with only
+   the docs, and the hardware release stays marked "Latest".
+4. Bump the pinned docs version in the website repo.

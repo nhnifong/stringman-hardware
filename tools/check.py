@@ -4,18 +4,26 @@
     python tools/check.py                    # what CI runs on every push
     python tools/check.py --tag arpeggio-1.0 # what CI runs on a release tag
 
+Files that Git LFS hasn't downloaded are checked by the checksum in their
+pointer. Only --tag for a hardware release needs the real files, to package them.
+
 Always checked: the manifest's fields, parts.csv, and that any exported CAD
 files match the export record. With --tag, or once hardware.toml says
 status = "released": no TODOs left, the tag matches the manifest, and every
 STL, STEP and print file is present and was exported from the
 manifest's Onshape version.
+
+With hardware.docs_patch set, also checks that nothing but the docs changed
+since the hardware version's own tag.
 """
 
 import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -60,6 +68,9 @@ def check_manifest(m: dict, release: bool) -> list[str]:
         problems.append("hardware.family must be a lowercase word, e.g. arpeggio")
     if not VERSION_PATTERN.match(str(hw.get("version", ""))):
         problems.append('hardware.version must look like "1.0" (a string, major.minor)')
+    patch = hw.get("docs_patch", 0)
+    if type(patch) is not int or patch < 0:
+        problems.append("hardware.docs_patch must be 0 or a positive integer")
     if hw.get("status") not in ("draft", "released"):
         problems.append('hardware.status must be "draft" or "released"')
     for key in ("document_id", "version_id"):
@@ -140,7 +151,34 @@ def check_parts() -> list[str]:
     return problems
 
 
-def check_cad(m: dict, release: bool) -> list[str]:
+def check_docs_only(m: dict) -> list[str]:
+    """A docs-only release must describe exactly the hardware its version was tagged with."""
+    base = mf.tag(m)
+
+    def git(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-C", str(mf.ROOT), *args], capture_output=True, text=True)
+
+    tagged = git("show", f"refs/tags/{base}:hardware.toml")
+    if tagged.returncode:
+        return [f"hardware.docs_patch is set, but there's no tag {base} to compare with (run git fetch --tags)"]
+
+    problems = []
+    diff = git("diff", "--name-only", f"refs/tags/{base}", "--", "cad", "print", "parts.csv")
+    if diff.returncode:
+        return [f"couldn't compare with {base}: {diff.stderr.strip()}"]
+    for path in diff.stdout.splitlines():
+        problems.append(f"{path} changed since {base}: that needs a new hardware version, not a docs_patch")
+
+    def hardware_only(manifest: dict) -> dict:
+        hw = {k: v for k, v in manifest["hardware"].items() if k not in ("docs_patch", "status")}
+        return {**manifest, "hardware": hw}
+
+    if hardware_only(tomllib.loads(tagged.stdout)) != hardware_only(m):
+        problems.append(f"hardware.toml changed since {base}: that needs a new hardware version, not a docs_patch")
+    return problems
+
+
+def check_cad(m: dict, release: bool, need_files: bool) -> list[str]:
     """Exported files must be exactly what the export record says, from the manifest's version."""
     problems = []
     listed = {s["file"] for s in m.get("stl", [])}
@@ -161,6 +199,7 @@ def check_cad(m: dict, release: bool) -> list[str]:
         for p in m.get("print_file", []):
             if not (mf.ROOT / p["file"]).exists():
                 problems.append(f"{p['file']} is missing")
+    if need_files:
         paths = [mf.ROOT / "cad" / f for f in present_all] + [mf.ROOT / p["file"] for p in m.get("print_file", [])]
         for path in sorted(p for p in paths if p.exists() and lfs_oid(p)):
             problems.append(f"{path.relative_to(mf.ROOT)} is a Git LFS pointer, not the file (run git lfs pull)")
@@ -198,20 +237,22 @@ def main() -> int:
     m = mf.load()
     release = bool(args.tag) or m.get("hardware", {}).get("status") == "released"
     problems = check_manifest(m, release)
-    if args.tag and not problems and args.tag != mf.tag(m):
-        problems.append(f"tag {args.tag!r} does not match hardware.toml, which says {mf.tag(m)!r}")
+    if args.tag and not problems and args.tag != mf.release_tag(m):
+        problems.append(f"tag {args.tag!r} does not match hardware.toml, which says {mf.release_tag(m)!r}")
     if args.tag and m["hardware"].get("status") != "released":
         problems.append('tagging a release: set hardware.status = "released" first')
     manifest_ok = not problems
     problems += check_parts()
     if manifest_ok:
-        problems += check_cad(m, release)
+        problems += check_cad(m, release, need_files=bool(args.tag) and not mf.docs_patch(m))
+        if mf.docs_patch(m):
+            problems += check_docs_only(m)
 
     for p in problems:
         print(f"error: {p}", file=sys.stderr)
     if not problems:
         mode = "release" if release else "draft"
-        print(f"{mf.tag(m)}: ok ({mode} checks)")
+        print(f"{mf.release_tag(m)}: ok ({mode} checks)")
     return 1 if problems else 0
 
 

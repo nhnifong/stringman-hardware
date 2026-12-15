@@ -35,7 +35,7 @@ See [VERSIONING.md](VERSIONING.md) for what the version numbers mean, and
 
     python3 -m venv venv && source venv/bin/activate
     pip install -r requirements.txt
-    mkdocs serve
+    mkdocs serve --livereload
     python tools/check.py
 
 The guides use placeholders such as `{{ hw.name }}` and `{{ hw.onshape_url }}`

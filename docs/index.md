@@ -1,11 +1,7 @@
 # Stringman Hardware {{ hw.name }}
 
 This is the documentation for **{{ hw.name }}**. The guides, parts list and
-printable files here all match the CAD version linked below, and none of
-them change after release.
-
-If your robot's printed parts show a different version, read the guides for
-that version instead.
+printable files here all match the CAD version linked below.
 
 ## Guides
 

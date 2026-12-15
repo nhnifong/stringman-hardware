@@ -1,7 +1,13 @@
 # Changelog
 
 Each released hardware version, newest first. For each one, say what changed
-and whether parts from the previous version still fit.
+and whether parts from the previous version still fit. A third number, as in
+1.0.1, means only the docs changed.
+
+## arpeggio-1.0.1
+
+Docs only. Adds the version selector on neufangled.com and shortens the
+introduction. The hardware is the same as arpeggio-1.0.
 
 ## arpeggio-1.0
 

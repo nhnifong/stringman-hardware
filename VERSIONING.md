@@ -29,9 +29,10 @@ equivalent one, different screw lengths.
 - Prices and where to buy parts. These are sourcing, which is kept outside
   this repo and keyed by the part `id` in `parts.csv`.
 - Fixes and clarifications in the guides, such as typos, better photos or a
-  missing step, when the hardware is unchanged. Commit these to the version's
-  maintenance branch (`arpeggio-1.x`). The released files stay as they were,
-  and the published docs for that version update.
+  missing step, when the hardware is unchanged. These get a docs-only release
+  with a third number, `arpeggio-1.0.1`. The robot is still Arpeggio 1.0, and
+  its downloads stay on the `arpeggio-1.0` release. The website shows the newest
+  docs for each hardware version.
 
 If in doubt, it's a minor version. Version numbers cost nothing, and an
 unversioned change is how drift starts.
@@ -42,8 +43,9 @@ unversioned change is how drift starts.
   `status = "draft"` there, and its Onshape version can still change.
 - Each release gets a tag (`arpeggio-1.0`). Tags are never moved or reused. If
   a release turns out to be wrong, release the next minor version.
-- Docs fixes for a version that's already released go on a `<family>-<major>.x`
-  branch, created from that version's latest tag.
+- Docs fixes for a released version are tagged from `main` while `main` still
+  describes that version. Once `main` has moved on, use a branch for that version
+  (`arpeggio-1.0.x`), created from its latest tag.
 
 ## Marking the hardware
 

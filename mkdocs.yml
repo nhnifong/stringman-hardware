@@ -13,6 +13,11 @@ theme:
     - navigation.footer
     - content.tabs.link
 extra:
+  # Shows the version selector, from the versions.json the website puts next to
+  # the version folders (/docs/stringman/versions.json). Without that file, as
+  # in a local build, there's just no selector. The mike tool isn't needed.
+  version:
+    provider: mike
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/nhnifong/stringman-hardware

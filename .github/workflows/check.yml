@@ -9,7 +9,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      # LFS files stay as pointers here: check.py verifies those without using
+      # up the LFS bandwidth allowance. The full history brings the release
+      # tags, which a docs-only release is compared against.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

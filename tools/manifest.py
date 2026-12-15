@@ -25,8 +25,22 @@ def load(path: Path = MANIFEST) -> dict:
 
 
 def tag(m: dict) -> str:
-    """The git tag, Onshape version name and GitHub release name, e.g. arpeggio-1.0."""
+    """The hardware version's git tag, Onshape version name and GitHub release, e.g. arpeggio-1.0."""
     return f"{m['hardware']['family']}-{m['hardware']['version']}"
+
+
+def docs_patch(m: dict) -> int:
+    return m["hardware"].get("docs_patch", 0)
+
+
+def release_tag(m: dict) -> str:
+    """The git tag this tree is released under: tag(), or e.g. arpeggio-1.0.1 for a docs-only release."""
+    return f"{tag(m)}.{docs_patch(m)}" if docs_patch(m) else tag(m)
+
+
+def release_title(m: dict) -> str:
+    title = f"Stringman {display_name(m)}"
+    return f"{title}, docs update {docs_patch(m)}" if docs_patch(m) else title
 
 
 def display_name(m: dict) -> str:
@@ -52,6 +66,10 @@ def asset_url(m: dict, filename: str) -> str:
 
 def stl_zip_name(m: dict) -> str:
     return f"stringman-{tag(m)}-stls.zip"
+
+
+def docs_zip_name(m: dict) -> str:
+    return f"stringman-{release_tag(m)}-docs.zip"
 
 
 def step_zip_name(m: dict) -> str:
