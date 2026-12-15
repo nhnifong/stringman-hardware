@@ -30,8 +30,10 @@ def parts_table() -> str:
 def print_table(m: dict) -> str:
     lines = ["| Part | Qty | File |", "|---|---|---|"]
     for s in m["stl"]:
+        # Configurations of one part share its Onshape name; the file name tells them apart.
+        name = Path(s["file"]).stem
         qty = f"{s['qty']} (optional)" if s.get("optional") else str(s["qty"])
-        lines.append(f"| {_cell(s['part'])} | {qty} | `{_cell(s['file'])}` |")
+        lines.append(f"| {_cell(name)} | {qty} | [{_cell(s['file'])}]({mf.stl_url(m, s['file'])}) |")
     return "\n".join(lines)
 
 

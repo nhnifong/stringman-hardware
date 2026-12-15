@@ -7,6 +7,7 @@ version's tag, release file names and links are spelled in one place.
 import csv
 import tomllib
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "hardware.toml"
@@ -62,6 +63,12 @@ def release_url(m: dict) -> str:
 
 def asset_url(m: dict, filename: str) -> str:
     return f"{REPO_URL}/releases/download/{tag(m)}/{filename}"
+
+
+def stl_url(m: dict, file: str) -> str:
+    """Direct download of one STL: from the release's tag, or main while the version is a draft."""
+    ref = tag(m) if m["hardware"]["status"] == "released" else "main"
+    return f"{REPO_URL}/raw/{ref}/{quote(f'cad/stl/{file}')}"
 
 
 def stl_zip_name(m: dict) -> str:
