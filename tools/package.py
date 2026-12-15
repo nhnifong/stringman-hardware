@@ -19,11 +19,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import manifest as mf  # noqa: E402
 
 
-def zip_dir(src: Path, dest: Path, top: str):
+def zip_dir(src: Path, dest: Path, top: str, extra: tuple[Path, ...] = ()):
+    """Zip src's files, plus any extra files, under one top folder."""
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(src.rglob("*")):
             if f.is_file():
                 z.write(f, f"{top}/{f.relative_to(src).as_posix()}")
+        for f in extra:
+            z.write(f, f"{top}/{f.name}")
 
 
 def changelog_section(tag: str) -> str:
@@ -45,9 +48,9 @@ def main():
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
 
-    zip_dir(mf.STL_DIR, out / mf.stl_zip_name(m), f"stringman-{tag}-stls")
+    zip_dir(mf.STL_DIR, out / mf.stl_zip_name(m), f"stringman-{tag}-stls", (mf.ROOT / "LICENSE",))
     if m.get("step"):
-        zip_dir(mf.STEP_DIR, out / mf.step_zip_name(m), f"stringman-{tag}-step")
+        zip_dir(mf.STEP_DIR, out / mf.step_zip_name(m), f"stringman-{tag}-step", (mf.ROOT / "LICENSE",))
     for p in m.get("print_file", []):
         shutil.copy2(mf.ROOT / p["file"], out / mf.print_asset_name(m, p["file"]))
     shutil.copy2(mf.PARTS_CSV, out / f"stringman-{tag}-parts.csv")

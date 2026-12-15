@@ -8,7 +8,7 @@
 family = "arpeggio"
 version = "1.0"
 # draft: being prepared, TODOs allowed. released: tagged, every field filled.
-status = "draft"
+status = "released"
 
 [onshape]
 document_id = "40afac911404f35487ed1e29"
