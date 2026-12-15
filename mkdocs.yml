@@ -1,0 +1,45 @@
+site_name: Stringman Hardware
+site_description: Build guides, parts list and printable files for one version of Stringman, a room-scale cable robot.
+repo_url: https://github.com/nhnifong/stringman-hardware
+theme:
+  name: material
+  logo: icons/neufangled_icon_outline.png
+  favicon: icons/neufangled_icon_32.png
+  palette:
+    scheme: default
+    primary: indigo
+    accent: green
+  features:
+    - navigation.footer
+    - content.tabs.link
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/nhnifong/stringman-hardware
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/T5HEvxVgbA
+  homepage: https://neufangled.com/
+markdown_extensions:
+  - attr_list
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - footnotes
+  - tables
+plugins:
+  - glightbox
+  - search
+extra_css:
+  - stylesheets/extra.css
+hooks:
+  - hooks/hardware.py
+  - hooks/media.py
+nav:
+  - index.md
+  - print_guide.md
+  - anchor_build_guide.md
+  - gripper_build_guide.md
+  - wire_guide.md
+  - install_guide.md

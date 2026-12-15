@@ -1,0 +1,80 @@
+"""Read hardware.toml and derive the names and URLs that depend on it.
+
+Used by tools/check.py, tools/onshape_export.py and the docs hook, so a
+version's tag, release file names and links are spelled in one place.
+"""
+
+import csv
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MANIFEST = ROOT / "hardware.toml"
+PARTS_CSV = ROOT / "parts.csv"
+STL_DIR = ROOT / "cad" / "stl"
+STEP_DIR = ROOT / "cad" / "step"
+EXPORT_RECORD = ROOT / "cad" / "export.json"
+
+REPO_URL = "https://github.com/nhnifong/stringman-hardware"
+PARTS_COLUMNS = ["id", "name", "anchors qty", "gripper qty", "quantity", "alternative", "note"]
+
+
+def load(path: Path = MANIFEST) -> dict:
+    with open(path, "rb") as f:
+        return tomllib.load(f)
+
+
+def tag(m: dict) -> str:
+    """The git tag, Onshape version name and GitHub release name, e.g. arpeggio-1.0."""
+    return f"{m['hardware']['family']}-{m['hardware']['version']}"
+
+
+def display_name(m: dict) -> str:
+    return f"{m['hardware']['family'].capitalize()} {m['hardware']['version']}"
+
+
+def is_set(value) -> bool:
+    return bool(value) and value != "TODO"
+
+
+def onshape_url(m: dict) -> str:
+    o = m["onshape"]
+    return f"https://cad.onshape.com/documents/{o['document_id']}/v/{o['version_id']}"
+
+
+def release_url(m: dict) -> str:
+    return f"{REPO_URL}/releases/tag/{tag(m)}"
+
+
+def asset_url(m: dict, filename: str) -> str:
+    return f"{REPO_URL}/releases/download/{tag(m)}/{filename}"
+
+
+def stl_zip_name(m: dict) -> str:
+    return f"stringman-{tag(m)}-stls.zip"
+
+
+def step_zip_name(m: dict) -> str:
+    return f"stringman-{tag(m)}-step.zip"
+
+
+def print_asset_name(m: dict, path: str) -> str:
+    """Release file name for a print/ file: prefixed with the tag so downloads stay distinct."""
+    return f"stringman-{tag(m)}-{Path(path).name}"
+
+
+def expected_version_name(m: dict) -> str:
+    """Older Onshape versions predate the naming rule and keep their own name."""
+    name = m["onshape"].get("version_name")
+    return name if is_set(name) else tag(m)
+
+
+def pcbs_url(m: dict) -> str:
+    p = m["pcbs"]
+    return f"{p['repo']}/tree/{p['ref']}" if is_set(p.get("ref")) else p["repo"]
+
+
+def read_parts(path: Path = PARTS_CSV) -> tuple[list[str], list[dict]]:
+    with open(path, newline="") as f:
+        reader = csv.DictReader(f)
+        return list(reader.fieldnames or []), list(reader)

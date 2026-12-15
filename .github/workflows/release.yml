@@ -1,0 +1,35 @@
+name: release
+
+# Pushing a tag like arpeggio-1.0 publishes that hardware version as a GitHub
+# release. The tag must match hardware.toml; see RELEASING.md.
+on:
+  push:
+    tags: ['*-[0-9]*.[0-9]*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Everything present and exported from the tagged Onshape version
+        run: python tools/check.py --tag "$GITHUB_REF_NAME"
+      - run: mkdocs build --strict -d site
+      - run: python tools/package.py dist --docs site
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name=$(python -c "import sys; sys.path.insert(0, 'tools'); import manifest as m; print(m.display_name(m.load()))")
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "Stringman $name" --notes-file dist/NOTES.md \
+            $(find dist -type f ! -name NOTES.md)

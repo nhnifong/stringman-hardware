@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+site/
+cad/tmp*/
+.env
+NOTES.md
+CLAUDE.md

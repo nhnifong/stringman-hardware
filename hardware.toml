@@ -1,0 +1,362 @@
+# Which physical Stringman this tree describes.
+#
+# Everything in this repo at a given tag (parts list, STLs, STEPs, guides)
+# matches the Onshape version named below. tools/check.py enforces that, and
+# tools/onshape_export.py regenerates cad/ from it. See VERSIONING.md.
+
+[hardware]
+family = "arpeggio"
+version = "1.0"
+# draft: being prepared, TODOs allowed. released: tagged, every field filled.
+status = "draft"
+
+[onshape]
+document_id = "40afac911404f35487ed1e29"
+# An Onshape *version* (the /v/ part of a link), never a workspace (/w/). It's
+# named like the git tag; otherwise set version_name to its name in Onshape.
+# This one is "Arp 1.0" (2026-11-28, which the previously published STLs came
+# from) with the eyelet part studio rolled to the end.
+version_id = "1295ee65e7648861536079b3"
+# How closely STL meshes follow curves: the largest angle (radians) and
+# distance (mm) between the mesh and the real surface. Smaller is finer.
+stl_angle_tolerance = 0.02
+stl_chord_tolerance = 0.01
+
+# The part studios that printed parts come from. Each [[stl]] and [[step]]
+# names one by its key. Tabs not listed here (reference models, scratch work)
+# are never exported. `--list` shows every tab's element id.
+[studio.anchor]
+name = "Anchor"
+element_id = "040de4fdf2cff948481c1ae9"
+
+[studio.gripper]
+name = "Gripper"  # gripper, marker tag and parking hook
+element_id = "2d09833cc92c502e98dd5ebd"
+
+[studio.eyelet]
+name = "Eyelet"  # the original eyelet and its press anvil (vice block)
+element_id = "bbbb3d9bf6e1b6ffc4ce9be2"
+
+[studio.tag_card]
+name = "Tag display card"
+element_id = "8eb4df0a01fb6c37e836943f"
+
+[pcbs]
+repo = "https://github.com/nhnifong/stringman-pcbs"
+# Tag or commit of the board revision this hardware version uses.
+ref = "65c60d0"
+
+[firmware]
+# Oldest nf_robot release that supports this hardware version. 7.0.2 added the
+# LSM6DS3TR-C IMU on this revision's gripper hat; the 270 mm pole came in 6.3.2.
+nf_robot_min = "7.0.2"
+
+# Printed parts. `file` is the path under cad/stl/; `part` is the part's name
+# in Onshape, which may differ from the file name. Set
+# `configuration` (Onshape's encoded form, "InputId=optionId") only for parts
+# whose geometry depends on it; everything else exports in the default
+# configuration. `optional = true` marks parts a working robot doesn't need.
+# `copies = 2` means the studio holds that many identical parts with this name,
+# and only the first is exported.
+
+# Anchor
+[[stl]]
+file = "Anchor/Anchor - cover.stl"
+studio = "anchor"
+part = "cover"
+qty = 2
+
+[[stl]]
+file = "Anchor/Anchor - frame.stl"
+studio = "anchor"
+part = "frame"
+qty = 2
+
+[[stl]]
+file = "Anchor/Anchor - regular bearing block.stl"
+studio = "anchor"
+part = "slip ring block"
+qty = 1
+configuration = "List_5Zzprgkl7RiUPf=regular_spool"  # same part name in both configurations
+
+[[stl]]
+file = "Anchor/Anchor - slip ring block.stl"
+studio = "anchor"
+part = "slip ring block"
+qty = 1
+
+[[stl]]
+file = "Anchor/Anchor - Spool A Power.stl"
+studio = "anchor"
+part = "Spool A Power"
+qty = 1
+
+[[stl]]
+file = "Anchor/Anchor - Spool A Regular.stl"
+studio = "anchor"
+part = "Spool A Regular"
+qty = 3
+configuration = "List_5Zzprgkl7RiUPf=regular_spool"
+
+[[stl]]
+file = "Anchor/Anchor - Spool B.stl"
+studio = "anchor"
+part = "Spool B"
+qty = 4
+copies = 2
+
+[[stl]]
+file = "Anchor/Anchor - stud mount.stl"
+studio = "anchor"
+part = "stud mount"
+qty = 2
+
+[[stl]]
+file = "Anchor/Anchor - sunglasses.stl"
+studio = "anchor"
+part = "sunglasses"
+qty = 2
+
+[[stl]]
+file = "Anchor/Anchor - tilt adapter.stl"
+studio = "anchor"
+part = "tilt adapter"
+qty = 2
+
+[[stl]]
+file = "Anchor/Anchor - odd spacer 2.stl"
+studio = "anchor"
+part = "odd spacer 2"
+qty = 2
+
+[[stl]]
+file = "Anchor/Anchor - strap mount.stl"
+studio = "anchor"
+part = "stud mount"
+qty = 1
+configuration = "List_5Zzprgkl7RiUPf=Lashing_strap_mount"
+optional = true
+
+
+# Eyelet
+[[stl]]
+file = "Eyelet/Eyelet - body stud mount.stl"
+studio = "eyelet"
+part = "body"
+qty = 1
+
+[[stl]]
+file = "Eyelet/Eyelet - retainer.stl"
+studio = "eyelet"
+part = "retainer"
+qty = 1
+
+
+# Gripper
+[[stl]]
+file = "Gripper/Gripper - back plate.stl"
+studio = "gripper"
+part = "back plate"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - camera mount.stl"
+studio = "gripper"
+part = "camera mount"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - mechanism lid.stl"
+studio = "gripper"
+part = "mechanism lid"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - motor bracket.stl"
+studio = "gripper"
+part = "motor bracket"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - flat marker.stl"
+studio = "gripper"
+part = "flat marker"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - hang bar.stl"
+studio = "gripper"
+part = "hang bar"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - drive gear.stl"
+studio = "gripper"
+part = "drive gear"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - Face Back.stl"
+studio = "gripper"
+part = "Face Back"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - Face Front.stl"
+studio = "gripper"
+part = "Face Front"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - Finger.stl"
+studio = "gripper"
+part = "Finger"
+qty = 2
+copies = 2
+
+[[stl]]
+file = "Gripper/Gripper - geared lever left.stl"
+studio = "gripper"
+part = "geared lever left"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - geared lever right.stl"
+studio = "gripper"
+part = "geared lever right"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - Linkage.stl"
+studio = "gripper"
+part = "Linkage"
+qty = 2
+
+# Three for the gripper, two for each anchor.
+[[stl]]
+file = "Gripper/Gripper - spacer.stl"
+studio = "gripper"
+part = "spacer"
+qty = 7
+
+[[stl]]
+file = "Gripper/Gripper - Wrist pole helical gear.stl"
+studio = "gripper"
+part = "Wrist pole helical gear"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - wrist removal block.stl"
+studio = "gripper"
+part = "wrist removal block"
+qty = 1
+
+[[stl]]
+file = "Gripper/Gripper - Wrist servo helical gear.stl"
+studio = "gripper"
+part = "Wrist servo helical gear"
+qty = 1
+
+
+# Extras
+[[stl]]
+file = "Extras/Anchor - flat backed stud mount.stl"
+studio = "anchor"
+part = "stud mount"
+qty = 1
+configuration = "List_5Zzprgkl7RiUPf=Flat_back_stud_mount"
+optional = true
+
+[[stl]]
+file = "Extras/clip.stl"
+studio = "tag_card"
+part = "clip"
+qty = 4
+optional = true
+
+[[stl]]
+file = "Extras/alligator clip.stl"
+studio = "tag_card"
+part = "alligator clip"
+qty = 4
+optional = true
+
+[[stl]]
+file = "Extras/Gripper - parking hook.stl"
+studio = "gripper"
+part = "parking hook"
+qty = 1
+
+[[stl]]
+file = "Extras/Gripper - parking support bar.stl"
+studio = "gripper"
+part = "parking support bar"
+qty = 1
+
+[[stl]]
+file = "Extras/Eyelet - strap mount.stl"
+studio = "eyelet"
+part = "strap mount"
+qty = 1
+optional = true
+configuration = "List_vTh0FJIFGYbAvP=strap_mount"
+
+[[stl]]
+file = "Extras/Eyelet - vice block.stl"
+studio = "eyelet"
+part = "vice block"
+qty = 1
+optional = true
+
+# STEP files, for people who use other CAD software and as an archive that
+# doesn't depend on Onshape. Optional: leave this list empty to skip them.
+# Each is one part studio in one configuration; `parts` limits it to some
+# parts (e.g. only the cleat for a mounting variant), otherwise it holds every
+# part in the studio.
+[[step]]
+file = "Anchor.step"
+studio = "anchor"
+# Leaves out the drop ceiling clamps and the reference models (motors, camera, walls).
+parts = [
+    "cover", "frame", "slip ring block", "Spool A Power", "Spool A Regular",
+    "Spool B", "stud mount", "sunglasses", "tilt adapter", "odd spacer 2",
+]
+
+[[step]]
+file = "Gripper.step"
+studio = "gripper"
+
+[[step]]
+file = "Eyelet.step"
+studio = "eyelet"
+
+[[step]]
+file = "Tag display card.step"
+studio = "tag_card"
+
+# The other anchor cleats: only the cleat, the rest of the anchor is the same.
+[[step]]
+file = "Anchor - strap mount.step"
+studio = "anchor"
+parts = ["stud mount"]
+configuration = "List_5Zzprgkl7RiUPf=Lashing_strap_mount"
+
+[[step]]
+file = "Anchor - flat backed stud mount.step"
+studio = "anchor"
+parts = ["stud mount"]
+configuration = "List_5Zzprgkl7RiUPf=Flat_back_stud_mount"
+
+# Files made by hand in a slicer from this version's STLs, not exported from
+# Onshape. Remake them whenever an STL they contain changes.
+[[print_file]]
+file = "print/stringman_bambu.3mf"
+note = "Every part a standard build needs, plus both cable clips, with print settings applied (Bambu Studio). Optional mounts and the eyelet vice block are only in the STLs"
+
+[[print_file]]
+file = "print/all_cards.3mf"
+note = "Multicolor marker cards"
+
+[[print_file]]
+file = "print/flat_marker_colored.3mf"
+note = "Multicolor flat marker"
