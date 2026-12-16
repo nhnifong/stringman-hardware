@@ -6,19 +6,19 @@
 
 [hardware]
 family = "arpeggio"
-version = "1.0"
+version = "2.0"
 # Counts docs-only releases of this version: 1 is tagged arpeggio-1.0.1. Leave
 # it at 0 for a new hardware version. See "Fixing the guides" in RELEASING.md.
-docs_patch = 2
+docs_patch = 0
 # draft: being prepared, TODOs allowed. released: tagged, every field filled.
-status = "released"
+status = "draft"
 
 [onshape]
 document_id = "40afac911404f35487ed1e29"
 # An Onshape *version* (the /v/ part of a link), never a workspace (/w/). It's
 # named like the git tag; otherwise set version_name to its name in Onshape.
-# This one is "Arp 1.0" (2026-11-28, which the previously published STLs came
-# from) with the eyelet part studio rolled to the end.
+# Still 1.0's version, which the files in cad/ came from. At the first 2.0
+# export, change it to 06295327b75e1f6103847857.
 version_id = "1295ee65e7648861536079b3"
 # How closely STL meshes follow curves: the largest angle (radians) and
 # distance (mm) between the mesh and the real surface. Smaller is finer.
@@ -47,12 +47,11 @@ element_id = "8eb4df0a01fb6c37e836943f"
 [pcbs]
 repo = "https://github.com/nhnifong/stringman-pcbs"
 # Tag or commit of the board revision this hardware version uses.
-ref = "65c60d0"
+ref = "TODO"  # 1.0 used 65c60d0
 
 [firmware]
-# Oldest nf_robot release that supports this hardware version. 7.0.2 added the
-# LSM6DS3TR-C IMU on this revision's gripper hat; the 270 mm pole came in 6.3.2.
-nf_robot_min = "7.0.2"
+# Oldest nf_robot release that supports this hardware version.
+nf_robot_min = "TODO"  # 1.0 needs 7.0.2
 
 # Printed parts. `file` is the path under cad/stl/; `part` is the part's name
 # in Onshape, which may differ from the file name. Set

@@ -2,6 +2,9 @@
 
 The guides never spell out the version, the Onshape link or a download URL
 themselves, so bumping hardware.toml updates every page with it.
+
+{{ hw.stl_url("Extras/clip.stl") }} is the download link of one STL, named by
+its `file` in hardware.toml.
 """
 
 import re
@@ -11,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import manifest as mf  # noqa: E402
 
-PLACEHOLDER = re.compile(r"\{\{\s*hw\.(\w+)\s*\}\}")
+PLACEHOLDER = re.compile(r"\{\{\s*hw\.(\w+)(?:\(\"([^\"]+)\"\))?\s*\}\}")
 
 
 def _cell(text: str) -> str:
@@ -22,8 +25,8 @@ def parts_table() -> str:
     _, rows = mf.read_parts()
     lines = ["| Part | Anchors | Gripper | Total | Alternative | Note |", "|---|---|---|---|---|---|"]
     for r in rows:
-        lines.append("| " + " | ".join(_cell(r[c]) for c in
-                     ("name", "anchors qty", "gripper qty", "quantity", "alternative", "note")) + " |")
+        cells = (r["name"], r["anchors qty"], r["gripper qty"], mf.total_qty(r), r["alternative"], r["note"])
+        lines.append("| " + " | ".join(_cell(c) for c in cells) + " |")
     return "\n".join(lines)
 
 
@@ -57,10 +60,16 @@ def values(m: dict) -> dict:
 
 
 def on_page_markdown(markdown, page, config, files):
-    v = values(mf.load())
+    m = mf.load()
+    v = values(m)
+    stls = {s["file"] for s in m["stl"]}
 
     def replace(match):
-        key = match.group(1)
+        key, arg = match.groups()
+        if key == "stl_url" and arg:
+            if arg not in stls:
+                raise KeyError(f"{page.file.src_path}: {arg!r} is not an [[stl]] file in hardware.toml")
+            return mf.stl_url(m, arg)
         if key not in v:
             raise KeyError(f"{page.file.src_path}: unknown placeholder hw.{key}; known: {', '.join(sorted(v))}")
         return v[key]

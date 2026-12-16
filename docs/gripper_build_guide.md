@@ -90,19 +90,27 @@ Repeat with the other finger.
 
 ## Motors
 
-Attach the aluminum servo horns to both motors with the included M3x6 center screw. Use the one with the ridges inside.
+Unpack the motors and save the small M2x6 tapping screws, as well as two of the m3x6 screws.
+Plug a three wire SPOX cable into each motor. (The wire that comes in the box with the motor)
 
+TODO replace motor unpacking images
 ![](images/grip_arp/PXL_20260202_235656620.webp){ loading=lazy, width=45% }
 ![](images/grip_arp/PXL_20260202_235805556.webp){ loading=lazy, width=45% }
 ![](images/grip_arp/PXL_20260203_000043825.webp){ loading=lazy, width=45% }
 
-Snap two of the m3x6 screws that come with the motor into the finger drive gear from the sides.
-Screw the drive gear down tightly to the aluminum servo horn of one of the motors.
+### Finger drive motor
 
-![](images/grip_arp/PXL_20260331_214540392.webp){ loading=lazy, width=45% }
-![](images/grip_arp/PXL_20260331_214646763.webp){ loading=lazy, width=45% }
+Press the finger drive motor onto the splined shaft of a motor, then secure it with one of the motors included M3x6 screws in the center.
 
-Plug a three wire SPOX cable into each motor. (The wire that comes in the box with the motor)
+TODO finger motor assembly
+
+### Wrist drive motor
+
+On the other motor, first install the motor mounting bracket with four of the motor's included m2 tapping screws.
+
+Press the wrist drive gear onto the splined shaft of the motor and secure it in with one of the motors included M3x6 screws in the center.
+
+TODO wrist motor assembly
 
 ## Body Assembly
 
@@ -113,13 +121,13 @@ After printing, tear the ears off the mechanism lid print. Clean up the area the
 ![](images/grip_arp/PXL_20261028_133100710.webp){ loading=lazy, width=45% } <!-- flush-cutting support material off the edge of the light-blue plate -->
 ![](images/grip_arp/PXL_20261028_133254052.webp){ loading=lazy, width=45% } <!-- light-blue plate, cleaned, servo pocket side up -->
 
-Attach the finger motor to the outside of mechanism_lid with four of the smallest screws included with the motors.
+Attach the finger motor to the outside of mechanism_lid with four of the M2x6 tapping screws from the motor bag.
 
 ![](images/grip_arp/PXL_20261028_133309334.webp){ loading=lazy, width=45% } <!-- lowering the servo, gear first, into the light-blue plate -->
 ![](images/grip_arp/PXL_20261028_133319957.webp){ loading=lazy, width=45% } <!-- servo seated, back of the plate with the gear poking through -->
 ![](images/grip_arp/PXL_20261028_133412952.webp){ loading=lazy, width=45% } <!-- back of the plate: servo gear and its 4 mounting screws installed -->
 
-Locate the laser 3er and the four wire cable pictured below
+Locate the laser rangefinder and the four wire cable pictured below
 
 !!! tip "If you sourced it yourself, you may need to solder the header"
 
@@ -170,12 +178,7 @@ Insert two M3 lock nuts into the hexagonal holes. Tighten the bolts from behind 
 
 ![](images/grip_arp/PXL_20261028_134814620.webp){ loading=lazy, width=45% } <!-- light-blue servo plate (with sensor connector) set on top of the fingers -->
 
-Screw in a single M4x12 screw into the center hole in the back plate. this provides some stability to the finger drive gear.
-
-![](images/grip_arp/PXL_20261028_135110553.webp){ loading=lazy, width=45% } <!-- flipped: dark-blue side with pivot screw heads and the red/black wire out the hole -->
-![](images/grip_arp/PXL_20261028_135128381.webp){ loading=lazy, width=45% } <!-- dark-blue side, closer and straight on, screws installed -->
-
-Secure the lid around the edges with four M3x8 screws
+Secure the lid around the edges with four tapping M3x10 screws
 
 ![](images/grip_arp/PXL_20261028_135233642.webp){ loading=lazy, width=45% } <!-- top-down: servo side of the stacked plates, all screws in -->
 
@@ -215,21 +218,21 @@ Be careful, it is very delicate.
 ![](images/grip_arp/PXL_20261028_145740463.webp){ loading=lazy, width=45% } <!-- close-up: ribbon cable inserted in the Pi's camera connector -->
 ![](images/grip_arp/PXL_20261028_145749664.webp){ loading=lazy, width=45% } <!-- same close-up, slightly different angle (near-duplicate of previous) -->
 
-Then, folding the ribbon as pictured, place the board stack on the mount and screw it in in the three corners that have screws.
+Then, folding the ribbon as pictured, place the board stack on the mount and screw it in in the three corners that have screws. There is no screw in the fourth corner in order to leave space for the ribbon.
 
 ![](images/grip_arp/PXL_20261028_145758023.webp){ loading=lazy, width=45% } <!-- layout: board stack connected by ribbon to camera in its mount, laid flat -->
 ![](images/grip_arp/PXL_20261028_145809045.webp){ loading=lazy, width=45% } <!-- folding the ribbon and lowering the board stack onto the camera mount -->
 ![](images/grip_arp/PXL_20261028_145816676.webp){ loading=lazy, width=45% } <!-- board stack sitting on the mount, inserting the screws -->
 ![](images/grip_arp/PXL_20261028_145901146.webp){ loading=lazy, width=45% } <!-- board stack screwed onto the mount, camera visible below -->
 
-Install a fan, blowing inwards towards the pi, using two M3x10 screws at the bottom, and plug it into the 4-pin JST-SH connector labelled "FAN" on the gripper hat.
+Install a fan, blowing inwards towards the pi, using two M2x14 screws at the bottom, and plug it into the 4-pin JST-SH connector labelled "FAN" on the gripper hat. These screws ship with the fan usually when buying it from SHCHV
 
 ![](images/grip_arp/PXL_20261028_145931973.webp){ loading=lazy, width=45% } <!-- fan screwed onto the bottom of the mount, cable unplugged -->
 ![](images/grip_arp/PXL_20261028_145956118.webp){ loading=lazy, width=45% } <!-- top of Hat: fan cable plugged into FAN connector -->
 
 !!! tip "use the right connector"
 
-    There are two 4-pin JST-SH connectors. FAN is on the long edge of the board. The other one is for the rangefinder.
+    There are two 4-pin JST-SH connectors. FAN is on the long edge of the board. The other one is for the rangefinder. Since it's on that edge, you have to plug it in before putting the electronics assembly onto the body.
 
 Open the gripper fingers. Attach the camera mount assembly to the back plate with an M3x6 countersunk screw.
 
@@ -241,6 +244,17 @@ Screw two M3x14 screws into the holes that both hold on the electronics mount an
 
 ![](images/grip_arp/PXL_20261028_150131533.webp){ loading=lazy, width=45% } <!-- driving a side screw through the mount ear into the fork (electric screwdriver) -->
 ![](images/grip_arp/PXL_20261028_150151801.webp){ loading=lazy, width=45% } <!-- electronics mount installed, top-down view, loose motor/sensor cables beside it -->
+
+## Wrist motor
+
+Attach The wrist motor bracket to the gripper with two M3x10 tapping screws.
+
+![](images/grip_arp/PXL_20261028_150621589.webp){ loading=lazy, width=45% } <!-- wrist motor with bracket and green helical gear, sitting above the electronics -->
+![](images/grip_arp/PXL_20261028_150700984.webp){ loading=lazy, width=45% } <!-- wrist motor bracket screwed onto the gripper body, side view -->
+
+Leave the wrist motor unconnected for now. They both ship with ID 1 and will have to be plugged in one at a time to set their IDs. The motors can be daisy chained, and the usual layout is to feed the finger motor to the other side to plug into the hat, and the wrist motor to the other side to plug into the finger motor.
+
+![](images/grip_arp/PXL_20261028_150706249.webp){ loading=lazy, width=45% } <!-- side view of the finished body with wrist motor cable left unplugged -->
 
 ### Plug everything in
 
@@ -266,40 +280,11 @@ Image an SD card according to the instructions in [Raspi Setup](https://neufangl
 
 ![](images/grip_arp/PXL_20261028_150542228.webp){ loading=lazy, width=45% } <!-- tweezers pointing at the SD card inserted in the Pi's slot -->
 
-## Wrist motor
-
-Attach a bracket to the remaining motor in the pictured orientation. Secure with four of the included small tapping screws from the motor box.
-
-![](images/grip_arp/PXL_20260203_005137842.webp){ loading=lazy, width=45% }
-![](images/grip_arp/PXL_20260203_005244290.webp){ loading=lazy, width=45% }
-
-Attach the three-holed helical wrist drive gear to the motor horn with two of the M3x6 screws that come with the servo motor.
-
-![](images/grip_arp/PXL_20260203_005323886.webp){ loading=lazy, width=45% }
-![](images/grip_arp/PXL_20260203_005434275.webp){ loading=lazy, width=45% }
-
-Attach this motor bracket to the gripper with two M3x8 screws.
-
-![](images/grip_arp/PXL_20261028_150621589.webp){ loading=lazy, width=45% } <!-- wrist motor with bracket and green helical gear, sitting above the electronics -->
-![](images/grip_arp/PXL_20261028_150700984.webp){ loading=lazy, width=45% } <!-- wrist motor bracket screwed onto the gripper body, side view -->
-
-Leave the wrist motor unconnected for now. They both ship with ID 1 and will have to be plugged in one at a time to set their IDs
-
-![](images/grip_arp/PXL_20261028_150706249.webp){ loading=lazy, width=45% } <!-- side view of the finished body with wrist motor cable left unplugged -->
-
 ## Pole and Marker
 
 The marker is a large apriltag attached at the top of the pole where Stringman's lateral lines meet.
 It was previously called the gantry and so you may find it referred to by that name.
 The marker is connected to the gripper by a [27cm carbon fiber tube with a diameter of 10mm](https://www.aliexpress.us/item/3256809941492177.html). The tube can be cut to length either with a hacksaw or chop saw (slowly). Don't breath the dust.
-
-??? "Older ABS tube"
-
-    If you purchased a kit from Neufangled prior to August 8th 2026, you received an ABS pole cut in two. It needs to be recombined using a printed coupler. If you have the full pole, skip this step. This joint is the same type as that used at the ends of the pole. Apply JB Weld PlasticWeld Epoxy to a 1cm region at the end of a tube and press it into the coupler. Repeat with the other side.
-
-    ![](images/grip_arp/PXL_20260405_151008393.webp){ loading=lazy, width=45% } 
-    ![](images/grip_arp/PXL_20260405_151027084.webp){ loading=lazy, width=45% } 
-    ![](images/grip_arp/PXL_20260405_151055436.webp){ loading=lazy, width=45% } 
 
 Put a 10x15x4 bearing onto the tube followed by a 3/8" x 7/8" steel washer. 
 
@@ -379,14 +364,14 @@ Feed the power supply plug from the gripper up through the pole of the marker ta
 
 ![](images/arp_install/PXL_20260412_004242189.MP.webp){ loading=lazy, width=45% }
 
-Seat the gear and bearing into the wrist socket. The rotation doesn't matter it will be determined later during calibration. Press the gear in until the teeth mesh and the bearing is fully seated, then press the wrist block down into the cavity and secure with three M2.5x6 screws.
+Seat the gear and bearing into the wrist socket. The rotation doesn't matter it will be determined later during calibration. Press the gear in until the teeth mesh and the bearing is fully seated, then press the wrist block down into the cavity and secure with three M2x6 tapping screws from the STS3215 bag.
 
 ![](images/grip_arp/PXL_20260925_183728859.webp){ loading=lazy, width=45% }
 ![](images/grip_arp/PXL_20260925_183732241.webp){ loading=lazy, width=45% }
 ![](images/grip_arp/PXL_20260925_183742403.webp){ loading=lazy, width=45% }
 ![](images/grip_arp/PXL_20260925_183639748.webp){ loading=lazy, width=45% }
 
-Install the front and back covers of the gripper with four M2.5x6 screws. Ensure the cover is pressed all the way on so that the camera's viewing hole is not obstructed.
+Install the front and back covers of the gripper with four M2x6 tapping screws. Ensure the cover is pressed all the way on so that the camera's viewing hole is not obstructed.
 
 ![](images/grip_arp/PXL_20260925_183558039.webp){ loading=lazy, width=45% }
 ![](images/grip_arp/complete_gripper.webp){ loading=lazy, width=45% }

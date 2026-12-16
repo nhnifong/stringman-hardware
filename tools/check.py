@@ -137,17 +137,9 @@ def check_parts() -> list[str]:
         if not r["name"].strip():
             problems.append(f"parts.csv line {n}: no name")
         try:
-            total = float(r["quantity"])
+            mf.total_qty(r)
         except ValueError:
-            problems.append(f"parts.csv line {n} ({pid}): quantity {r['quantity']!r} is not a number")
-            continue
-        split = [r["anchors qty"], r["gripper qty"]]
-        if any(split):
-            try:
-                if sum(float(x) for x in split if x) != total:
-                    problems.append(f"parts.csv line {n} ({pid}): anchors + gripper qty != quantity")
-            except ValueError:
-                problems.append(f"parts.csv line {n} ({pid}): anchors/gripper qty must be numbers")
+            problems.append(f"parts.csv line {n} ({pid}): anchors/gripper qty must be numbers")
     return problems
 
 

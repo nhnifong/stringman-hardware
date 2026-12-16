@@ -17,7 +17,7 @@ STEP_DIR = ROOT / "cad" / "step"
 EXPORT_RECORD = ROOT / "cad" / "export.json"
 
 REPO_URL = "https://github.com/nhnifong/stringman-hardware"
-PARTS_COLUMNS = ["id", "name", "anchors qty", "gripper qty", "quantity", "alternative", "note"]
+PARTS_COLUMNS = ["id", "name", "anchors qty", "gripper qty", "alternative", "note"]
 
 
 def load(path: Path = MANIFEST) -> dict:
@@ -103,3 +103,9 @@ def read_parts(path: Path = PARTS_CSV) -> tuple[list[str], list[dict]]:
     with open(path, newline="") as f:
         reader = csv.DictReader(f)
         return list(reader.fieldnames or []), list(reader)
+
+
+def total_qty(part: dict) -> str:
+    """How many of a part one robot needs. A part with neither quantity is one set for the whole robot."""
+    split = [part["anchors qty"], part["gripper qty"]]
+    return f"{sum(float(q) for q in split if q):g}" if any(split) else "1"

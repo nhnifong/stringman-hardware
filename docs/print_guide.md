@@ -45,7 +45,7 @@ Do not use PET for any gears. It squeaks.
 ### Spool A Power (1x), Spool A Regular (3x), Spool B (4x)
 
  - tree supports for recessed holes
- - Glue A's and B's together to create complete spools.
+ - Twist lock A's and B's together to create complete spools.
 
 ### Stud mount (2x)
 
@@ -65,16 +65,11 @@ Do not use PET for any gears. It squeaks.
 
 ## Eyelet
 
-### Body stud mount (1x)
+### Body (2x)
 
- - Print on the odd diagonal flag face since it's stronger than printing on the back.
  - match wall color
- - 100% infill
+ - 3 walls
  - PET-GF15
-
-### Retainer (1x)
-
- - match color of other eyelet part
 
 ## Gripper
 
@@ -94,7 +89,7 @@ Do not use PET for any gears. It squeaks.
 
 ### Drive gear (1x)
 
-*Warning* common plastics are not strong enough for this part. Kits are shipped with a resin printed gear. But PCTG is the second best choice. PET squeaks. PLA breaks, PETG is too soft. Nylon and ABS are probably fine if you can print those.
+*Warning* common plastics are not strong enough for this part. Kits are shipped with a resin printed gear. But PCTG is the second best choice. PET squeaks. PLA breaks, PETG is too soft. Nylon and ABS are probably fine if you can print those. 
 
  - **100% infill**
  - PCTG with Nozzle temperature **265°C** — higher than usual for this filament
@@ -145,10 +140,6 @@ Do not use PET for any gears. It squeaks.
 
  - Visible — match wall color
  - 2 wall, 11% cubic infill
-
-### Eyelet vice block (1x)
-
- - A jig for holding the eyelet so you can press the body, ring, an retainer together with a drill press.
 
 ### All cards
 

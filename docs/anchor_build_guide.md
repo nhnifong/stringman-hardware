@@ -29,10 +29,10 @@ An alternative is [26-24 AWG solder seal connectors](https://www.amazon.com/dp/B
 A full system needs three regular having fishing line, referred to below as "regular" spools and one power spool which has cable wound on it.
 Spool side A is different on the powerline spool, it has a wider center hole. 
 
-Glue side A to side B
+Attach side A to side B by aligning the tabs and twisting to lock it in place. If you printer gives a loose fit, fix these with cyanoacrylate glue.
 
-![](images/anc_arp/PXL_20260407_212731244.webp){ loading=lazy, width=45% }
-![](images/anc_arp/PXL_20260407_212833336.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/spool_align.webp){ loading=lazy, width=45% }
+![](images/anc_arp/spool_locked.webp){ loading=lazy, width=45% } 
 
 ### Regular spools (create 3 per system)
 
@@ -295,27 +295,13 @@ Guide the lines through the holes of the face plate, sliding the face on from th
 
 ## Create the Eyelets
 
-Create two eyelets. Print the body on the flat edge on the lower left side, for strength. print two retainers.
-Press a size 20 Alconite ring into the ring slot. Put a drop of superglue into the remaining space, and press on the retainer with a coin and something to squeeze it with such as a drill press or vice
+Create two eyelets. Print two copies of the body in a strong material, ideally in a color that matches your wall. For example white Polymaker Fiberon PET-FG15.
 
-=== "With a drill press or vice"
+Insert an M4 lock nut in the back of each eyelet body, then screw an M4 eye bolt bolt in from the front.
 
-    The strongest way to make the eyelet is with some kind of press, like a drill press or vice. Print `Extras/Eyelet - vice block.stl` and set the eyelet body into it so the little arrow sits in the corresponding slot. this makes the ring paralell with the jig's back face. Assemble the stack as:
-
-    `Body - glue - ring - glue - retainer - coin`
-
-    And press the whole thing tight. Remove the coin before it sticks.
-
-    ![](images/anc_arp/PXL_20260829_224757446.webp){ loading=lazy, width=45% } 
-    ![](images/anc_arp/PXL_20260829_224812838.webp){ loading=lazy, width=45% } 
-    ![](images/anc_arp/press.mp4){ loading=lazy, width=45% } 
-
-=== "With pliers"
-
-    ![](images/anc_arp/PXL_20260407_020206256.webp){ loading=lazy, width=45% } 
-    ![](images/anc_arp/PXL_20260407_020236086.webp){ loading=lazy, width=45% } 
-    ![](images/anc_arp/PXL_20260407_020438208.webp){ loading=lazy, width=45% } 
-    ![](images/anc_arp/PXL_20260407_020629830.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/eyelet_nut.webp){ loading=lazy, width=45% }
+![](images/anc_arp/eyelet_bolt.webp){ loading=lazy, width=45% }
+![](images/anc_arp/eyelet_complete.webp){ loading=lazy, width=45% }
 
 Complete!
 

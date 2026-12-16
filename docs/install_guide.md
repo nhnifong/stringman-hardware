@@ -37,47 +37,6 @@ Choose two opposing corners to be the mounting locations for the anchors. The ot
 
 You should try to maximize your work area by making the anchors and eyelets enclose the largest possible area that is free of obstacles.
 
-## Unpacking
-
-Place each piece on it's front face on the bubble wrap. 
-
-??? example "If you received the pole and gripper in seperate pieces"
-
-    ### Assemble gripper and marker tag
-
-    The gripper and marker tag with attached pole are separated during shipping in order to use a smaller box and must be assembled before use.
-
-    ![](images/arp_install/PXL_20260412_004041496.webp){ loading=lazy, width=45% }
-
-    Using the provided 1.5mm mini screwdriver bit, remove the back cover of the gripper with two screws, one on top and one on the bottom. Your gripper may have been shipped with these removed already, in which case the screws can be found in the accessory bag.
-
-    ![](images/arp_install/PXL_20260412_004056062.webp){ loading=lazy, width=45% }
-    ![](images/arp_install/PXL_20260412_004123246.webp){ loading=lazy, width=45% }
-
-    The block at the top of the back of the gripper with the rectangular hole is the `wrist removal block`. It securely holds the wrist joint. Color may vary on internal parts such as this. In these photo's it's lime green.
-    Unscrew the three screws holding it in and pull it out. It's intentionally a tight fit. If it's too tight, pry it out with a screwdriver.
-
-    ![](images/arp_install/PXL_20260412_004142298.webp){ loading=lazy, width=45% }
-    ![](images/arp_install/PXL_20260412_004213285.webp){ loading=lazy, width=45% }
-    ![](images/arp_install/PXL_20260412_004221794.webp){ loading=lazy, width=45% }
-    ![](images/arp_install/PXL_20260412_004231543.webp){ loading=lazy, width=45% }
-
-    Feed the power supply plug from the gripper up through the pole of the marker tag until it comes out the top. If it gets hung up inside the tube, twist the tube back and forth and that tends to free it.
-
-    ![](images/arp_install/PXL_20260412_004242189.MP.webp){ loading=lazy, width=45% }
-
-    Seat the gear and bearing into the wrist socket. The rotation doesn't matter it will be determined later during calibration.
-    Press the gear in until the teeth mesh and the bearing is fully seated, then press the wrist block down into the cavity and secure with the three screws.
-
-    ![](images/arp_install/PXL_20260412_004300038.webp){ loading=lazy, width=45% }
-    ![](images/arp_install/PXL_20260412_004636298.webp){ loading=lazy, width=45% }
-    ![](images/arp_install/PXL_20260412_004646373.webp){ loading=lazy, width=45% }
-    ![](images/arp_install/PXL_20260412_004724816.webp){ loading=lazy, width=45% }
-
-    Reinstall the back cover of the gripper using the two previously removed screws. Set the gripper aside.
-
-    ![](images/arp_install/PXL_20260412_004803982.webp){ loading=lazy, width=45% }
-
 ## Mounting
 
 ### Mounting Anchors
@@ -88,7 +47,7 @@ Place the `stud_mount` (butteryfly shaped) part against the wall with it's top e
 
 === "Corner Wall"
 
-    If mounting in a corner, use the two horizontally centered holes of the stud mount. mark the holes and pre-drill them through the part, then drive in two 3 in (76 mm) wood screws. In a drywall finished home there is always at least one stud behind a wall corner. Hitting a stud on one side is sufficient. If you feel that you didn't hit any studs, the location may be unsuitable and require a backer board.
+    If mounting in a corner, use the two horizontally centered holes of the stud mount. mark the holes and pre-drill them through the part, then drive in two #10 x 2-1/2" Torx Pan Head screws. In a drywall finished home there is always at least one stud behind a wall corner. Hitting a stud on one side is sufficient. If you feel that you didn't hit any studs, the location may be unsuitable and require a backer board.
 
     Many homes don't have very square walls. If the stud mount deforms when tightened against the wall, back off the screws until it's minimally deformed or you may not be able to slide the anchor onto it.
 
@@ -104,7 +63,7 @@ Place the `stud_mount` (butteryfly shaped) part against the wall with it's top e
 
 === "Diagonal wall"
    
-    If mounting flat on a chamfered corner which already faces the center of the room, for maximum stability, print `Extras/Anchor - flat backed stud mount.stl`. This part gives additional lateral stability to the anchor in the same way that walls would in a corner mount. Use three screws in a vertical line as pictured.
+    If mounting flat on a chamfered corner which already faces the center of the room, for maximum stability, print [Anchor - flat backed stud mount.stl]({{ hw.stl_url("Extras/Anchor - flat backed stud mount.stl") }}). This part gives additional lateral stability to the anchor in the same way that walls would in a corner mount. Use three screws in a vertical line as pictured.
 
     ![](images/arp_install/diag_wall_0.webp){ loading=lazy, width=45% }
     ![](images/arp_install/diag_wall_1.webp){ loading=lazy, width=45% }
@@ -127,17 +86,30 @@ Repeat with the other anchor in the opposite corner.
 
 ### Mounting Eyelets
 
-In the two remaining corners of the room, With a single wood screw, screw an eyelet into a stud with the small pointer pointing up.
-It should be on the right wall when facing the corner, unless this corner of the work area is flat, then you just mount it however you can manage, as long as it's in a stud.
+In the two remaining corners of the room, locate a stud. It should be on the right wall when facing the corner, unless this corner of the work area is flat, then you just mount it however you can manage.
 
+Mark and pre-drill the two mounting holes, then screw it to the wall with two #10 x 2-1/2 pan head screws.
+
+TODO replace these images.
 ![](images/arp_install/PXL_20260527_122818135.webp){ loading=lazy, width=45% }
 ![](images/arp_install/image_2.webp){ loading=lazy, width=45% }
 
 When facing the eyelet, look to anchor to your right. Take the carabiner from it's left line and pull it to you, put it through the eyelet from back to front, then pull it down to a level you can reach without a ladder.
 
-!!! warning "Don't overtighten countersunk screws"
+### Mounting to structural columns
 
-    Before Oct 2026, eyelets had a countersunk screw (cone shaped head). If you have this type, do not overtighten the eyelet screw of it can split the eyelet in half. Tighten only enough that the structure feels rigidly attached to the wall.
+Anchors and eyelets can also be strapped to a square structural column, with no drilling. Print the strap mount version of each part:
+
+ * In place of the stud mount, for each anchor on a column: [Anchor - strap mount.stl]({{ hw.stl_url("Anchor/Anchor - strap mount.stl") }})
+ * In place of the regular eyelet, for each eyelet on a column: [Eyelet - strap mount.stl]({{ hw.stl_url("Extras/Eyelet - strap mount.stl") }})
+
+Secure them with 1 inch (25 mm) braided strapping, [such as this](https://www.amazon.com/dp/B08923M25W).
+
+1. Thread the strap through the slots in the part
+2. Hold the mount against the corner of the column that faces the center of the room, at the height described above. Its two inside faces should sit flat against the column. It will be upside down from the orientation it prints in.
+3. Wrap the strap around the column secure the end in the buckle and tighten it as much as possible.
+
+Then hang the anchor on its mount, or pass the line through the eyelet, the same way as on a wall.
 
 ### Mounting the parking hook
 
