@@ -47,11 +47,11 @@ element_id = "8eb4df0a01fb6c37e836943f"
 [pcbs]
 repo = "https://github.com/nhnifong/stringman-pcbs"
 # Tag or commit of the board revision this hardware version uses.
-ref = "TODO"  # 1.0 used 65c60d0
+ref = "d878b40"
 
 [firmware]
 # Oldest nf_robot release that supports this hardware version.
-nf_robot_min = "TODO"  # 1.0 needs 7.0.2
+nf_robot_min = "7.9.0"
 
 # Printed parts. `file` is the path under cad/stl/; `part` is the part's name
 # in Onshape, which may differ from the file name. Set

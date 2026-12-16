@@ -49,7 +49,9 @@ Put an M4x12 screw through a 4x13x5 bearing follow by 2 M4 washers, then screw i
 
 ### Powerline spools (create 1 per system)
 
-Solder a JST ZH female plug housing onto the fixed end of the slip ring.
+Crimp a JST PH female plug housing onto the fixed end of the slip ring.
+
+GND goes on pin 0 as pictured.
 
 Glue the 1cm abs tube (included in the kit) into the hole in the powerline spool side A. You can use a coin to press it in. 
 
