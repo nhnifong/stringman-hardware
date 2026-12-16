@@ -1,7 +1,7 @@
 connectors:
   I2C-sh:
     type: JST SH 1.0
-    subtype: male
+    subtype: female
     # pin 1 is on the left when looking at the mating face of the female receptacle with the wing slots on the top
     pinlabels: [SDA, SCL, 3V3, GND]
 
@@ -12,12 +12,12 @@ connectors:
 
   gripper-power1:
     type: JST ZH 1.5
-    subtype: male
+    subtype: female
     pinlabels: [GND, 24V]
 
   gripper-power2:
     type: JST ZH 1.5
-    subtype: male
+    subtype: female
     pinlabels: [GND, 24V]
 
 cables:
@@ -28,7 +28,7 @@ cables:
     wirecount: 4
   W2:
     gauge: 26 awg
-    length: 64 cm
+    length: 50 cm
     colors: [BK,RD]
     wirecount: 2
 
