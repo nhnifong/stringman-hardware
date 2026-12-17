@@ -150,7 +150,7 @@ If you plan to use a USB-ethernet adapter to connect during winding, postpone th
 
 ### Install the fan
 
-Install a 4-wire 3007 PWM fan blowing out in the slot in the back of the frame. Feed the wire through, plug it into the matching port on the hat, then secure it with two of the fan's include M2.5x14 screws in opposite corners. For most fans of this type, that means the sticker faces out.
+Install a 4-wire 3007 PWM fan blowing out in the slot in the back of the frame. Feed the wire through, plug it into the matching port on the hat, then secure it with two M3x8 screws in opposite corners. For most fans of this type, that means the sticker faces out.
 
 ![](images/anc_arp/PXL_20261028_173857071.webp){ loading=lazy, width=45% }
 ![](images/anc_arp/PXL_20261028_173922360.webp){ loading=lazy, width=45% }

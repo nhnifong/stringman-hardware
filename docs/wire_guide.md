@@ -7,10 +7,10 @@ If creating them from scratch, you would need a connector kit and a crimping too
 ## Gripper
 
 I2C connector for the rangefinder
-    4p JST ZH female aka "housing" to 4p dupont 2.54 female in the pin order that matches the rangefinder
+    4p JST ZH female "housing" to 4p dupont 2.54 female in the pin order that matches the rangefinder
 
 Power line that goes inside the carbon fiber pole.
-    50cm red-black power line with male JST-ZH connectors at both ends.
+    50cm red-black power line with female JST-ZH connectors at both ends.
 
 Pressure sense connector
     2p JST-SH connector with 20cm of wire to bare leads soldered to the pressure sensor and protected with heat shrink.

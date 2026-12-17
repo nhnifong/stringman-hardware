@@ -225,7 +225,7 @@ Then, folding the ribbon as pictured, place the board stack on the mount and scr
 ![](images/grip_arp/PXL_20261028_145816676.webp){ loading=lazy, width=45% } <!-- board stack sitting on the mount, inserting the screws -->
 ![](images/grip_arp/PXL_20261028_145901146.webp){ loading=lazy, width=45% } <!-- board stack screwed onto the mount, camera visible below -->
 
-Install a fan, blowing inwards towards the pi, using two M2x14 screws at the bottom, and plug it into the 4-pin JST-SH connector labelled "FAN" on the gripper hat. These screws ship with the fan usually when buying it from SHCHV
+Install a fan, blowing inwards towards the pi (sticker faces pi), using two M3x8 screws at the bottom, and plug it into the 4-pin JST-SH connector labelled "FAN" on the gripper hat. These screws ship with the fan usually when buying it from SHCHV
 
 ![](images/grip_arp/PXL_20261028_145931973.webp){ loading=lazy, width=45% } <!-- fan screwed onto the bottom of the mount, cable unplugged -->
 ![](images/grip_arp/PXL_20261028_145956118.webp){ loading=lazy, width=45% } <!-- top of Hat: fan cable plugged into FAN connector -->
