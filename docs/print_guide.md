@@ -131,16 +131,7 @@ Do not use PET for any gears. It squeaks.
 
 ## Extras
 
-### Clip or Alligator Clip (4x)
-
- - Default settings, white
- - The alligator version is an alternative that works on bigger things.
-
 ### Parking hook (1x) Parking support bar (1x)
 
  - Visible — match wall color
  - 2 wall, 11% cubic infill
-
-### All cards
-
- - `all_cards.3mf` — print with the Bambu multicolor profile

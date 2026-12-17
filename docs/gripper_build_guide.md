@@ -201,7 +201,7 @@ Press the Stringman Gripper Hat onto the raspberry pi.
 
 ![](images/grip_arp/PXL_20261028_145640263.webp){ loading=lazy, width=45% } <!-- pressing the Stringman Gripper Hat onto the Pi's header -->
 
-Insert **three** spacers between the two boards, and insert M2.5x16 through the boards and spacers. Only these three corners are used since the ribbon cable is in the path of one of them. use screws and spacers only in the three holes pictured.
+Insert **three** spacers between the two boards, and insert M2.5x18 through the boards and spacers. Only these three corners are used since the ribbon cable is in the path of one of them. use screws and spacers only in the three holes pictured.
 
 ![](images/grip_arp/PXL_20261028_145709105.webp){ loading=lazy, width=45% } <!-- Hat + Pi stack with yellow spacers and screws installed -->
 

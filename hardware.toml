@@ -17,9 +17,7 @@ status = "draft"
 document_id = "40afac911404f35487ed1e29"
 # An Onshape *version* (the /v/ part of a link), never a workspace (/w/). It's
 # named like the git tag; otherwise set version_name to its name in Onshape.
-# Still 1.0's version, which the files in cad/ came from. At the first 2.0
-# export, change it to 06295327b75e1f6103847857.
-version_id = "1295ee65e7648861536079b3"
+version_id = "4f050a5fe2dce5ea1ee8cc10"
 # How closely STL meshes follow curves: the largest angle (radians) and
 # distance (mm) between the mesh and the real surface. Smaller is finer.
 stl_angle_tolerance = 0.02
@@ -37,12 +35,8 @@ name = "Gripper"  # gripper, marker tag and parking hook
 element_id = "2d09833cc92c502e98dd5ebd"
 
 [studio.eyelet]
-name = "Eyelet"  # the original eyelet and its press anvil (vice block)
-element_id = "bbbb3d9bf6e1b6ffc4ce9be2"
-
-[studio.tag_card]
-name = "Tag display card"
-element_id = "8eb4df0a01fb6c37e836943f"
+name = "Eyelet"
+element_id = "d7f6ed13e1f82fb50f9bf489"
 
 [pcbs]
 repo = "https://github.com/nhnifong/stringman-pcbs"
@@ -98,7 +92,6 @@ file = "Anchor/Anchor - Spool A Regular.stl"
 studio = "anchor"
 part = "Spool A Regular"
 qty = 3
-configuration = "List_5Zzprgkl7RiUPf=regular_spool"
 
 [[stl]]
 file = "Anchor/Anchor - Spool B.stl"
@@ -142,16 +135,10 @@ optional = true
 
 # Eyelet
 [[stl]]
-file = "Eyelet/Eyelet - body stud mount.stl"
+file = "Eyelet/Eyelet - body.stl"
 studio = "eyelet"
-part = "body"
-qty = 1
-
-[[stl]]
-file = "Eyelet/Eyelet - retainer.stl"
-studio = "eyelet"
-part = "retainer"
-qty = 1
+part = "Eyelet Body"
+qty = 2
 
 
 # Gripper
@@ -270,20 +257,6 @@ configuration = "List_5Zzprgkl7RiUPf=Flat_back_stud_mount"
 optional = true
 
 [[stl]]
-file = "Extras/clip.stl"
-studio = "tag_card"
-part = "clip"
-qty = 4
-optional = true
-
-[[stl]]
-file = "Extras/alligator clip.stl"
-studio = "tag_card"
-part = "alligator clip"
-qty = 4
-optional = true
-
-[[stl]]
 file = "Extras/Gripper - parking hook.stl"
 studio = "gripper"
 part = "parking hook"
@@ -298,15 +271,7 @@ qty = 1
 [[stl]]
 file = "Extras/Eyelet - strap mount.stl"
 studio = "eyelet"
-part = "strap mount"
-qty = 1
-optional = true
-configuration = "List_vTh0FJIFGYbAvP=strap_mount"
-
-[[stl]]
-file = "Extras/Eyelet - vice block.stl"
-studio = "eyelet"
-part = "vice block"
+part = "Strap Mount Eyelet"
 qty = 1
 optional = true
 
@@ -318,7 +283,7 @@ optional = true
 [[step]]
 file = "Anchor.step"
 studio = "anchor"
-# Leaves out the drop ceiling clamps and the reference models (motors, camera, walls).
+# Leaves out the reference models (motors, camera, walls).
 parts = [
     "cover", "frame", "slip ring block", "Spool A Power", "Spool A Regular",
     "Spool B", "stud mount", "sunglasses", "tilt adapter", "odd spacer 2",
@@ -331,10 +296,6 @@ studio = "gripper"
 [[step]]
 file = "Eyelet.step"
 studio = "eyelet"
-
-[[step]]
-file = "Tag display card.step"
-studio = "tag_card"
 
 # The other anchor cleats: only the cleat, the rest of the anchor is the same.
 [[step]]
@@ -353,11 +314,7 @@ configuration = "List_5Zzprgkl7RiUPf=Flat_back_stud_mount"
 # Onshape. Remake them whenever an STL they contain changes.
 [[print_file]]
 file = "print/stringman_bambu.3mf"
-note = "Every part a standard build needs, plus both cable clips, with print settings applied (Bambu Studio). Optional mounts and the eyelet vice block are only in the STLs"
-
-[[print_file]]
-file = "print/all_cards.3mf"
-note = "Multicolor marker cards"
+note = "Every part a standard build needs, with print settings applied (Bambu Studio). Optional mounts are only in the STLs"
 
 [[print_file]]
 file = "print/flat_marker_colored.3mf"

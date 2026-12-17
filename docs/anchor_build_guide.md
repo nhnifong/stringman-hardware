@@ -150,7 +150,7 @@ If you plan to use a USB-ethernet adapter to connect during winding, postpone th
 
 ### Install the fan
 
-Install a 4-wire 3007 PWM fan blowing out in the slot in the back of the frame. Feed the wire through, plug it into the matching port on the hat, then secure it with two M3x8 screws in opposite corners. For most fans of this type, that means the sticker faces out.
+Install a 4-wire 3007 PWM fan blowing out in the slot in the back of the frame. Feed the wire through, plug it into the matching port on the hat, then secure it with two of the fan's include M2.5x14 screws in opposite corners. For most fans of this type, that means the sticker faces out.
 
 ![](images/anc_arp/PXL_20261028_173857071.webp){ loading=lazy, width=45% }
 ![](images/anc_arp/PXL_20261028_173922360.webp){ loading=lazy, width=45% }
@@ -172,7 +172,7 @@ If the higher spool is a regular spool, use the printed variant of the slip ring
 
 ![](images/anc_arp/PXL_20261028_174256659.webp){ loading=lazy, width=45% } <!-- upper spool with its bearing block on, cable/plug alongside -->
 
-Same as the other one, thread the plug, align the shaft, and align the bearing block on the other side. secure the motor with with 3 M3x8 screws from the outside of the frame, and secure the bearing block with two M3x8 screws.
+Same as the other one, thread the plug, align the shaft, and align the bearing block on the other side. secure the motor with with 3 M3x8 screws from the outside of the frame, and secure the bearing block with two M3x10 tapping screws.
 
 ![](images/anc_arp/PXL_20261028_174332531.webp){ loading=lazy, width=45% } <!-- lowering the upper spool+motor into its slot on the other side -->
 ![](images/anc_arp/PXL_20261028_174341090.webp){ loading=lazy, width=45% } <!-- both spools in, bearing block sitting in the center of the frame (before screws) -->
@@ -186,7 +186,7 @@ Same as the other one, thread the plug, align the shaft, and align the bearing b
     ![](images/anc_arp/PXL_20261028_174359714.webp){ loading=lazy, width=45% } <!-- close-up from above: bearing block seated between the spools -->
     ![](images/anc_arp/PXL_20261028_174431682.webp){ loading=lazy, width=45% } <!-- same close-up with a screwdriver driving a bearing block screw -->
 
-Secure the "sunglasses" to the top of the frame with 4 M3x8 screws.
+Secure the "sunglasses" to the top of the frame with 4 M3x10 tapping screws.
 
 ![](images/anc_arp/PXL_20261028_174656937.webp){ loading=lazy, width=45% } <!-- side view: white "sunglasses" being placed onto the top of the frame -->
 ![](images/anc_arp/PXL_20261028_174802026.webp){ loading=lazy, width=45% } <!-- top-down: sunglasses screwed on with 4 screws, frame complete -->
@@ -283,6 +283,10 @@ When winding is complete, tie the carabiner that was threaded before to the end 
 
 If you need to cut the powerline, make sure the slip ring's JST plug is not connected to the Anchor hat, so it can't possibly be energized when you cut it.
 
+Finally, splice the JST-ZH male connector onto the end of the powerline about 5cm below the carabiner knot using the same splice technique from the other end of the powerline, and with heat shrink tubing on both the individual conductors and the outer jacket.
+
+Blue to black, brown to red.
+
 ### Finishing the anchor
 
 The script will prompt you to measure the friction of the motors. before answering yes to this step, pull out a 30cm of slack between the carabiner and hole and let lines hang free. Run the friction measurement.
@@ -293,7 +297,7 @@ Finally, make sure the black motor cables are tucked away properly in the cavity
 
 ![](images/anc_arp/PXL_20260621_211428575.webp){ loading=lazy, width=45% } 
 
-Guide the lines through the holes of the face plate, sliding the face on from the front until the two side wings click past the protrusions on the 'sunglasses' part. Secure the face with a single M2x6 screw on the bottom.
+Guide the lines through the holes of the face plate, sliding the face on from the front until the two side wings click past the protrusions on the 'sunglasses' part. Secure the face with a single M2.5x6 screw on the bottom.
 
 ## Create the Eyelets
 
