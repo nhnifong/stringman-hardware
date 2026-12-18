@@ -93,14 +93,12 @@ Repeat with the other finger.
 Unpack the motors and save the small M2x6 tapping screws, as well as two of the m3x6 screws.
 Plug a three wire SPOX cable into each motor. (The wire that comes in the box with the motor)
 
-TODO replace motor unpacking images
-![](images/grip_arp/PXL_20260202_235656620.webp){ loading=lazy, width=45% }
-![](images/grip_arp/PXL_20260202_235805556.webp){ loading=lazy, width=45% }
-![](images/grip_arp/PXL_20260203_000043825.webp){ loading=lazy, width=45% }
+![](images/grip_arp/PXL_20261218_151545149.webp){ loading=lazy, width=45% }
+![](images/grip_arp/PXL_20261218_151219168.webp){ loading=lazy, width=45% }
 
 ### Finger drive motor
 
-Press the finger drive motor onto the splined shaft of a motor, then secure it with one of the motors included M3x6 screws in the center.
+Press the finger drive motor onto the splined shaft of a motor, then secure it with one of the motor's included M3x6 screws in the center. Press the included 3-wire serial servo cable into one of the sockets on the back of the motor.
 
 TODO finger motor assembly
 
@@ -108,9 +106,18 @@ TODO finger motor assembly
 
 On the other motor, first install the motor mounting bracket with four of the motor's included m2 tapping screws.
 
-Press the wrist drive gear onto the splined shaft of the motor and secure it in with one of the motors included M3x6 screws in the center.
+![](images/grip_arp/PXL_20261218_151249428.webp){ loading=lazy, width=45% }
+![](images/grip_arp/PXL_20261218_151339416.webp){ loading=lazy, width=45% }
 
-TODO wrist motor assembly
+Press the wrist drive gear onto the splined shaft of the motor and secure it in with one of the motor's included M3x6 screws in the center.
+
+![](images/grip_arp/PXL_20261218_151359413.webp){ loading=lazy, width=45% }
+![](images/grip_arp/PXL_20261218_151414975.webp){ loading=lazy, width=45% }
+![](images/grip_arp/PXL_20261218_151433515.webp){ loading=lazy, width=45% }
+
+Press the included 3-wire serial servo cable into one of the sockets on the back of the motor.
+
+![](images/grip_arp/PXL_20261218_151451101.webp){ loading=lazy, width=45% }
 
 ## Body Assembly
 

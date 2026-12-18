@@ -16,6 +16,7 @@ Hardware version: **{{ hw.name }}**
  - Mini screwdriver with a bit set. [Manual](https://www.amazon.com/dp/B01KB02F9C) or [Electric](https://www.amazon.com/dp/B09MR5HFPB)
  - Super glue ([loctite super glue “professional liquid”](https://www.amazon.com/dp/B07VL6MP94?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1&th=1) recommended)
  - Wire strippers ranging from 18 to 28 AWG 
+ - [Crimping tool with JST-PH housings](https://www.amazon.com/Taiss-Crimping-Connector-Connectors-Ratcheting/dp/B0C6PTZQ8Q)
 
 ### Soldering
 
@@ -51,9 +52,24 @@ Thats one regular spool complete. Build a total of three regular spools
 
 ### Powerline spools (create 1 per system)
 
-Crimp a JST PH female plug housing onto the fixed end of the slip ring.
+#### Prepare the slip ring
 
-GND goes on pin 0 as pictured.
+Trim the non-spinning leads of the slip ring to 14cm, and strip to 3mm.
+
+![](images/anc_arp/PXL_20261218_135429660.webp){ loading=lazy, width=45% }
+
+Crimp a JST PH female wire terminal onto both stripped ends, and insert them into a 2P JST-PH female housing. GND goes on pin 1 as pictured, and 24v on pin 2.
+Pin 1 is on the right when looking directly into the mating front face with the keying ridge facing up.
+
+![](images/anc_arp/PXL_20261218_135516586.webp){ loading=lazy, width=45% }
+![](images/anc_arp/PXL_20261218_135807776.webp){ loading=lazy, width=45% }
+![](images/anc_arp/PXL_20261218_140426262.MP.webp){ loading=lazy, width=45% }
+
+Place the slip ring into the slip ring block and secure it using 2 M3x8 screws with an m4 washer on each in the 2 out of 3 accessible screw holes. 
+
+![](images/anc_arp/PXL_20260406_222724209.webp){ loading=lazy, width=45% } 
+
+### Assemble the spool
 
 Glue the 1cm abs tube (included in the kit) into the hole in the powerline spool side A. You can use a coin to press it in. 
 
@@ -68,10 +84,6 @@ When dry, put 3/8 * 7/8 stainless steel washer on the plastic tube, followed by 
 
 ![](images/anc_arp/PXL_20260406_210115354.webp){ loading=lazy, width=45% } 
 ![](images/anc_arp/PXL_20260621_222728168.webp){ loading=lazy, width=45% }
-
-Place the slip ring into the slip ring block and secure it using 2 M3x8 screws with an m4 washer on each in the 2 out of 3 accessible screw holes. 
-
-![](images/anc_arp/PXL_20260406_222724209.webp){ loading=lazy, width=45% } 
 
 Double check that the washer and blue bearing are fitted onto the protruding plastic tube, then thread the rotating wire end through the tube in the spool about half way, and using the access you still have to the back of the spool, thread the wire out the side of the spool through the wire hole. don't sinch it all the way down yet in order to leave room for the screws that secure the motor.
 
@@ -119,13 +131,13 @@ Carefully unpack the a Camera Module 3 standard FOV. Leave the white (full size)
 
 With the camera face down on something soft to protect it's autofocus mechanism, screw it into the adjustable tilt adapter as shown using two M2x4 screws in opposite corners.
 
-![](images/anc_arp/PXL_20260925_180246716.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260925_180302040.webp){ loading=lazy, width=45% }
+![](images/anc_arp/PXL_20261218_142326628.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/PXL_20261218_142349551.webp){ loading=lazy, width=45% }
 
-Insert the other end of the ribbon cable into the rasberry pi zero 2w 's camera ribbon connector (the one near the center of the board) as pictured. The ribbon cable has excess length, so tuck an extra fold of it under the hat.
+Insert the other end of the ribbon cable into the rasberry pi 3a's camera ribbon connector (the one near the center of the board) as pictured. The ribbon cable has excess length, so tuck an extra fold of it under the hat.
 
-![](images/anc_arp/PXL_20260925_180335920.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260925_180359550.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/PXL_20261218_142456504.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/PXL_20261218_142510454.webp){ loading=lazy, width=45% } 
 
 ### Install Pi into anchor frame.
 
