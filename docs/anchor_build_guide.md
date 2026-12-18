@@ -47,6 +47,8 @@ Put an M4x12 screw through a 4x13x5 bearing follow by 2 M4 washers, then screw i
 ![](images/anc_arp/PXL_20260406_223504485.webp){ loading=lazy, width=45% } 
 ![](images/anc_arp/PXL_20260406_223525909.webp){ loading=lazy, width=45% } 
 
+Thats one regular spool complete. Build a total of three regular spools
+
 ### Powerline spools (create 1 per system)
 
 Crimp a JST PH female plug housing onto the fixed end of the slip ring.
