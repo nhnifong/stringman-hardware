@@ -98,9 +98,19 @@ Plug a three wire SPOX cable into each motor. (The wire that comes in the box wi
 
 ### Finger drive motor
 
-Press the finger drive motor onto the splined shaft of a motor, then secure it with one of the motor's included M3x6 screws in the center. Press the included 3-wire serial servo cable into one of the sockets on the back of the motor.
+You will need one motor, the printed finger drive gear, one of the motor's included M3x6 screws and a 3-wire serial servo cable.
 
-TODO finger motor assembly
+![](images/grip_arp/PXL_20261219_213408762.webp){ loading=lazy, width=45% }
+
+Press the finger drive gear onto the splined shaft of the motor, then secure it with the M3x6 screw in the center.
+
+![](images/grip_arp/PXL_20261219_213422925.webp){ loading=lazy, width=45% }
+![](images/grip_arp/PXL_20261219_213454287.webp){ loading=lazy, width=45% }
+![](images/grip_arp/PXL_20261219_213626525.webp){ loading=lazy, width=45% }
+
+Press the included 3-wire serial servo cable into one of the sockets on the back of the motor.
+
+![](images/grip_arp/PXL_20261219_213633957.webp){ loading=lazy, width=45% }
 
 ### Wrist drive motor
 
