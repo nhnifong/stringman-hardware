@@ -182,19 +182,20 @@ def resolve(api: Onshape, m: dict) -> tuple[list[dict], list[dict]]:
             cache[(eid, config)] = parts_in(api, m, eid, config)
         return cache[(eid, config)]
 
-    def find(entry: dict, eid: str, name: str) -> str | None:
+    def find(entry: dict, eid: str, name: str) -> list[str]:
+        """The ids of every copy of a part; empty, with a problem noted, if the count is wrong."""
         matches = [p for p in lookup(eid, entry.get("configuration", "")) if p["name"] == name]
         if len(matches) == copies.get((entry["studio"], name), 1):
-            return matches[0]["partId"]
+            return [p["partId"] for p in matches]
         where = f"studio {entry['studio']!r}" + (f", configuration {entry['configuration']}" if entry.get("configuration") else "")
         problems.append(f"{entry['file']}: {len(matches) or 'no'} parts named {name!r} in {where}")
-        return None
+        return []
 
     stls = []
     for s in m["stl"]:
         eid = studio_element(m, s, problems)
-        if eid and (pid := find(s, eid, s["part"])):
-            stls.append({**s, "element_id": eid, "part_id": pid})
+        if eid and (ids := find(s, eid, s["part"])):
+            stls.append({**s, "element_id": eid, "part_id": ids[0]})  # copies are identical: print one file
 
     steps = []
     for s in m.get("step", []):
@@ -202,9 +203,10 @@ def resolve(api: Onshape, m: dict) -> tuple[list[dict], list[dict]]:
         if not eid:
             continue
         if "parts" in s:
-            ids = [find(s, eid, name) for name in s["parts"]]
-            if None in ids:
+            found = [find(s, eid, name) for name in s["parts"]]
+            if not all(found):
                 continue
+            ids = [pid for copies_of_part in found for pid in copies_of_part]  # a STEP shows every copy in place
         else:
             ids = [p["partId"] for p in lookup(eid, s.get("configuration", ""))]
         steps.append({**s, "element_id": eid, "part_ids": ids})

@@ -95,6 +95,12 @@ Do not use PET for any gears. It squeaks.
  - PCTG with Nozzle temperature **265°C** — higher than usual for this filament
  - 3 wall
 
+#### Splined gears are intended to be resin printed in formlabs rigid 4000.
+
+The gears on the two servos press directly onto the servo's splined shaft. This requires high precision and strength, therefore resin printed gears are supplied with the hardware kit. If you are making the gears yourself and don't have access to this material, print them instead from PCTG and use the servo horn mounting configuration by exporting directly from the onshape document.
+
+The back plate, mechanism lid and motor bracket are different in that configuration too, so export and print them along with the gears. Don't mix parts from the two configurations.
+
 ### Face Back (1x) and Face Front (1x)
 
  - Visible — choose color deliberately

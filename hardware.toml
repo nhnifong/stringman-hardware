@@ -17,7 +17,7 @@ status = "draft"
 document_id = "40afac911404f35487ed1e29"
 # An Onshape *version* (the /v/ part of a link), never a workspace (/w/). It's
 # named like the git tag; otherwise set version_name to its name in Onshape.
-version_id = "78eaf717b0070d86e66cf80e"
+version_id = "1c6cd9bac7896b0d83856c24"
 # How closely STL meshes follow curves: the largest angle (radians) and
 # distance (mm) between the mesh and the real surface. Smaller is finer.
 stl_angle_tolerance = 0.02
@@ -53,7 +53,7 @@ nf_robot_min = "7.9.0"
 # whose geometry depends on it; everything else exports in the default
 # configuration. `optional = true` marks parts a working robot doesn't need.
 # `copies = 2` means the studio holds that many identical parts with this name,
-# and only the first is exported.
+# and only the first is exported as an STL. STEP files include every copy.
 
 # Anchor
 [[stl]]

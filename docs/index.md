@@ -1,5 +1,7 @@
 # Stringman Hardware {{ hw.name }}
 
+![X-ray view of the gripper with its fingers opening, between two views of an anchor](images/overview.webp){ width=100% }
+
 This is the documentation for **{{ hw.name }}**. The guides, parts list and
 printable files here all match the CAD version linked below.
 
