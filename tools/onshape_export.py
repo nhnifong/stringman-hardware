@@ -106,11 +106,15 @@ def _message(obj: dict) -> dict:
     return obj.get("message", obj) if isinstance(obj, dict) else {}
 
 
+def configuration_parameters(api: Onshape, m: dict, element_id: str) -> list[dict]:
+    data = api.json("GET", f"/partstudios{version_path(m)}/e/{element_id}/configuration")
+    return data.get("configurationParameters", [])
+
+
 def configuration_inputs(api: Onshape, m: dict, element_id: str) -> list[str]:
     """One line per configuration input: its id, name and the option ids to use in hardware.toml."""
-    data = api.json("GET", f"/partstudios{version_path(m)}/e/{element_id}/configuration")
     lines = []
-    for raw in data.get("configurationParameters", []):
+    for raw in configuration_parameters(api, m, element_id):
         p = _message(raw)
         options = [_message(o) for o in p.get("options", [])]
         if options:
@@ -192,8 +196,25 @@ def resolve(api: Onshape, m: dict) -> tuple[list[dict], list[dict]]:
         return []
 
     stls = []
+    configurations = {}
     for s in m["stl"]:
         eid = studio_element(m, s, problems)
+        if eid and (label := s.get("configuration_name")):
+            if eid not in configurations:
+                options = {}
+                for raw in configuration_parameters(api, m, eid):
+                    param = _message(raw)
+                    for option in param.get("options", []):
+                        item = _message(option)
+                        name = item["optionName"].casefold()
+                        value = f"{param['parameterId']}={item['option']}"
+                        options.setdefault(name, []).append(value)
+                configurations[eid] = options
+            matches = configurations[eid].get(label.casefold(), [])
+            if len(matches) != 1:
+                problems.append(f"{s['file']}: expected one configuration named {label!r}, found {len(matches)}")
+                continue
+            s = {**s, "configuration": matches[0]}
         if eid and (ids := find(s, eid, s["part"])):
             stls.append({**s, "element_id": eid, "part_id": ids[0]})  # copies are identical: print one file
 
@@ -318,6 +339,16 @@ def main():
             config = group[0].get("configuration") or "default configuration"
             print(f"[STL {n}/{len(groups)}] {group[0]['studio']}, {config}: {len(group)} parts")
             export_stls(api, m, group, tmp / "stl")
+        horn_dir = tmp / "stl" / "Gripper" / "Horn mounts"
+        if horn_dir.exists():
+            (horn_dir / "README.txt").write_text(
+                "Use these five parts together only when mounting both servo gears on horns.\n"
+                "If you have the splined resin gears, use the standard Gripper parts instead.\n"
+                "FDM print the finger drive gear and wrist servo helical gear in PCTG with\n"
+                "3 walls and 100% infill. Use a 265 C nozzle for the finger drive gear.\n"
+                "Print the matching motor bracket, back plate and mechanism lid with the\n"
+                "default settings in the print guide. Print one of each part.\n"
+            )
         if args.no_step:
             if mf.STEP_DIR.exists():
                 shutil.copytree(mf.STEP_DIR, tmp / "step")

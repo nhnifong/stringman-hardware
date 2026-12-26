@@ -24,7 +24,7 @@ None required for the gripper
 
 ## Fingers
 
-Attach a fork to the back of a finger pad. Forks and finger pads are both symmetrical. There is no left and right finger pad, only a left and right geared lever. Insert an M3x25 bolt through the upper hole, passing through both parts, followed by an M3 lock nut on the other side. Tighten the nylock nut until no slack remains, then back off until the rod can swing. Repeat for the other finger.
+Attach a fork to the back of a finger pad. Forks and finger pads are both symmetrical. There is no left and right finger pad, only a left and right geared lever. Insert a D3 M2.5 20mm shoulder bolt through the upper hole, passing through both parts, followed by an M2 lock nut on the other side. Tighten the nylock nut until no slack remains, then back off until the rod can swing. Repeat for the other finger.
 
 ![](images/grip_arp/PXL_20260330_133246386.webp){ loading=lazy, width=45% }
 ![](images/grip_arp/PXL_20260330_133317023.webp){ loading=lazy, width=45% }
@@ -32,7 +32,7 @@ Attach a fork to the back of a finger pad. Forks and finger pads are both symmet
 ![](images/grip_arp/PXL_20260330_133444670.webp){ loading=lazy, width=45% }
 
 Select either geared lever. Slide in a geared lever into the finger assembly with it's flat face coplanar with the finger's flat flace.
-Insert an M3x25 bolt through the assembly and a M3 lock nut on the other side.
+Insert a D3 M2.5 20mm shoulder bolt through the assembly and a M2 lock nut on the other side.
 
 Tighten and then back off just until the mechanism moves freely. Repeat with the other finger.
 
@@ -164,7 +164,7 @@ Screw the rangefinder into it's seat with two M2x4 screws.
 Locate the printed back plate (the largest piece)
 Before continuing, make sure all support material has been removed from screw holes.
 
-Insert two M3x25 bolts into the back plate from the bottom, hold them in as you place it on the table. A bean bag can also serve as a good place to put the device while assembling it. Place two M3 washers onto the screws.
+Insert two D3 M2.5 20mm shoulder bolts into the back plate from the bottom, hold them in as you place it on the table. A bean bag can also serve as a good place to put the device while assembling it. Place two M3 washers onto the screws.
 
 ![](images/grip_arp/PXL_20261028_134211592.webp){ loading=lazy, width=45% } <!-- dark-blue plate on its own -->
 ![](images/grip_arp/PXL_20261028_134239461.webp){ loading=lazy, width=45% } <!-- dark-blue plate with two long screws and two washers laid out -->
@@ -181,11 +181,11 @@ Place an M3 washers over each of the two bolts after they protrude from the hole
 ![](images/grip_arp/PXL_20261028_134528769.webp){ loading=lazy, width=45% } <!-- finger pair placed onto the pivot screws on the dark-blue plate -->
 ![](images/grip_arp/fingers_onto_backplate.mp4){ loading=lazy, width=45% }
 
-Stop the m3x25 screws from coming out the back during the next step by taping them down, or hold them in with your fingers.
+Stop the shoulder bolts from coming out the back during the next step by taping them down, or hold them in with your fingers.
 
 ![](images/grip_arp/PXL_20261028_134910161.webp){ loading=lazy, width=45% } <!-- close-up: finger gears meshed on the dark-blue plate, servo plate assembly in background -->
 
-Place the mechanism lid and finger motor assembly onto the back plate, gently wiggle everything in order to get it to fit. The two M3x25 bolts should go through the holes in mechanism_lid and the drive gear should mesh with the finger gears. The alignment tabs on the sides should line up. If you have trouble getting it on there, try pulling the m3x15 bolts back a bit into the fingers, make the gear mesh first, then push the bolts through, just don't lose those washers. It's much easier if you let everything hang a little bit loose.
+Place the mechanism lid and finger motor assembly onto the back plate, gently wiggle everything in order to get it to fit. The two shoulder bolts bolts should go through the holes in mechanism_lid and the drive gear should mesh with the finger gears. The alignment tabs on the sides should line up. If you have trouble getting it on there, try pulling the  bolts back a bit into the fingers, make the gear mesh first, then push the bolts through, just don't lose those washers. It's much easier if you let everything hang a little bit loose.
 
 ![](images/grip_arp/PXL_20261028_134959620.webp){ loading=lazy, width=45% } <!-- end-on view: light-blue plate lowered over the fingers, sensor facing out -->
 ![](images/grip_arp/PXL_20261028_135030852.webp){ loading=lazy, width=45% } <!-- close-up of plates stacked, 4-pin header and wires routed through the window -->
@@ -303,13 +303,11 @@ The marker is a large apriltag attached at the top of the pole where Stringman's
 It was previously called the gantry and so you may find it referred to by that name.
 The marker is connected to the gripper by a [27cm carbon fiber tube with a diameter of 10mm](https://www.aliexpress.us/item/3256809941492177.html). The tube can be cut to length either with a hacksaw or chop saw (slowly). Don't breath the dust.
 
-Put a 10x15x4 bearing onto the tube followed by a 3/8" x 7/8" steel washer. 
-
-*Push and twist* the helical gear onto the tube as shown until about 2cm of tube is protruding (not the final position, just leaving space)
+Put a 10x15x4 bearing onto the tube followed by a 3/8" x 7/8" steel washer. the bearing belongs *above* the washer in the final orientation, so the bearing is closer to the marker end (top) and the washer to the gear end (bottom).
 
 ![](images/grip_arp/PXL_20260808_161210762.webp){ loading=lazy, width=45% }
 
-Now the marker will be attached to the tube.
+Now the marker will be attached to the top of the tube.
 
 You can either print the marker in multi color for a more durable result or print it in white and add stickers.
 
@@ -342,34 +340,34 @@ You can either print the marker in multi color for a more durable result or prin
 
 #### Glue-up
 
-Prepare JB-weld Pasticweld Epoxy, a paper plate, a mixing stick, the pole with the gear in place, the marker and hang bar, and measuring device set to 5mm.
+Prepare JB-weld Pasticweld Epoxy, a paper plate, a mixing stick, the pole with the bearing and washer in place, the marker and hang bar, and the helical gear cap.
 
 ![](images/grip_arp/PXL_20260808_191224825.webp){ loading=lazy, width=45% } 
 
-Mix a small batch of epoxy according to the instructions.
-Apply epoxy to the carbon tube below the gear.
+Mix a small batch of epoxy according to the instructions. The remaining steps must be completed in five minutes.
 
 ![](images/grip_arp/PXL_20260808_191425561.webp){ loading=lazy, width=45% } 
 ![](images/grip_arp/PXL_20260808_191455021.webp){ loading=lazy, width=45% } 
 
-Slide the gear down until 5mm of tube remains. Place the last steel washer onto the end and stick it to the epoxy that squeezed out. Clean off excess epoxy.
+Score, scratch or sand the bottom 10mm end of the tube for maximum glue adhesion. Spread epoxy onto that 10mm bottom end, then slide on the helical gear cap. Do not yet slide the washer and bearing down to the gear. Leave them up the tube while the epoxy sets. If you got them backwards, this is the last chance to slide them off and reverse them.
 
 ![](images/grip_arp/PXL_20260808_191533675.webp){ loading=lazy, width=45% } 
 ![](images/grip_arp/PXL_20260808_191618301.webp){ loading=lazy, width=45% }
 
-Apply epoxy to the top 3cm of the other end of the tube. Push it into the hole at the bottom fo the marker until fully seated. Clean off excess epoxy.
+Apply epoxy to the top 4cm of the tube. Push it into the hole at the bottom fo the marker until fully seated. Clean off excess epoxy.
 
 ![](images/grip_arp/PXL_20260808_191648711.webp){ loading=lazy, width=45% } 
 ![](images/grip_arp/PXL_20260808_191911174.webp){ loading=lazy, width=45% } 
 
 Insert the hang bar with the rounded corners facing down into the opening in the marker as shown.
 Almost push it all the way, apply some epoxy at the joint then push it all the way in.
-Allow these glue joints to cure for 24h.
 
 ![](images/grip_arp/PXL_20260808_222125407.webp){ loading=lazy, width=45% } 
 ![](images/grip_arp/PXL_20260808_222236257.webp){ loading=lazy, width=45% }
 
 Look through the tube to make sure it's clear. If there is a blob of epoxy partially blocking it, clear it now, while it's wet. Clear it with a coffee stirrer or disposable chopstick.
+
+Allow these glue joints to cure for 24h.
 
 Completed marker and pole
 

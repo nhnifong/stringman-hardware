@@ -6,7 +6,7 @@ Total print time about 80h
 
 ![](images/print/image10.webp){ loading=lazy, width=45% } 
 
-The whole print is available as a [Bambu 3MF file here]({{ hw.bambu_url }}) with all the settings already applied.
+The main FDM print is available as a [Bambu 3MF file here]({{ hw.bambu_url }}) with all the settings already applied.
 
 ## Defaults
 
@@ -87,19 +87,16 @@ Do not use PET for any gears. It squeaks.
 
  - Black PLA, Auxillary part for flat marker.
 
-### Drive gear (1x)
+### Finger drive gear (1x) and wrist servo helical gear (1x)
 
-*Warning* common plastics are not strong enough for this part. Kits are shipped with a resin printed gear. But PCTG is the second best choice. PET squeaks. PLA breaks, PETG is too soft. Nylon and ABS are probably fine if you can print those. 
+The {{ hw.name }} hardware kit from [Neufangled](https://neufangled.com/stringman) includes both gears printed in Formlabs Rigid 4000 resin. Each gear presses directly onto its servo’s splined shaft. If you have these gears, skip printing them and use the standard back plate, mechanism lid, and motor bracket.
 
- - **100% infill**
- - PCTG with Nozzle temperature **265°C** — higher than usual for this filament
- - 3 wall
+#### FDM alternative for servo horns
 
-#### Splined gears are intended to be resin printed in formlabs rigid 4000.
+If the resin gears are unavailable, use the **Gripper/Horn mounts** folder in the [STL archive]({{ hw.stls_url }}). Print one of each of the five parts in that folder as a matched set. The two gears attach to servo horns. Replace the standard back plate, mechanism lid, and motor bracket with the versions in this folder so the gears line up.
 
-The gears on the two servos press directly onto the servo's splined shaft. This requires high precision and strength, therefore resin printed gears are supplied with the hardware kit. If you are making the gears yourself and don't have access to this material, print them instead from PCTG and use the servo horn mounting configuration by exporting directly from the onshape document.
-
-The back plate, mechanism lid and motor bracket are different in that configuration too, so export and print them along with the gears. Don't mix parts from the two configurations.
+ - **Finger drive gear and wrist servo helical gear** — FDM print both horn-mount versions in PCTG with 3 walls and 100% infill. For the finger drive gear, use a 265°C nozzle.
+ - **Back plate, mechanism lid, and motor bracket** — use the default print settings.
 
 ### Face Back (1x) and Face Front (1x)
 
@@ -131,7 +128,7 @@ The back plate, mechanism lid and motor bracket are different in that configurat
  - Default settings
  - One for each anchor. It provides back support to the barrel jack.
 
-### Wrist pole helical gear (1x), Wrist removal block (1x), Wrist servo helical gear (1x)
+### Wrist pole helical gear (1x), Wrist removal block (1x)
 
  - Default settings, color irrelevant
 

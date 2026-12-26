@@ -7,6 +7,9 @@ mkdocs-glightbox==0.5.3
 mkdocs-material==9.8.0
 wireviz==0.4.1
 
+# tools/reload_bambu.py
+numpy==1.26.4
+
 # transitive
 babel==2.18.0
 backrefs==8.1

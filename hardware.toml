@@ -248,6 +248,47 @@ qty = 1
 
 
 # Extras
+# Resolve the Onshape option by display name at export time. Use these five together.
+[[stl]]
+file = "Gripper/Horn mounts/Gripper - drive gear.stl"
+studio = "gripper"
+part = "drive gear"
+configuration_name = "horn mount drive gear"
+qty = 1
+optional = true
+
+[[stl]]
+file = "Gripper/Horn mounts/Gripper - Wrist servo helical gear.stl"
+studio = "gripper"
+part = "Wrist servo helical gear"
+configuration_name = "horn mount drive gear"
+qty = 1
+optional = true
+
+[[stl]]
+file = "Gripper/Horn mounts/Gripper - motor bracket.stl"
+studio = "gripper"
+part = "motor bracket"
+configuration_name = "horn mount drive gear"
+qty = 1
+optional = true
+
+[[stl]]
+file = "Gripper/Horn mounts/Gripper - back plate.stl"
+studio = "gripper"
+part = "back plate"
+configuration_name = "horn mount drive gear"
+qty = 1
+optional = true
+
+[[stl]]
+file = "Gripper/Horn mounts/Gripper - mechanism lid.stl"
+studio = "gripper"
+part = "mechanism lid"
+configuration_name = "horn mount drive gear"
+qty = 1
+optional = true
+
 [[stl]]
 file = "Extras/Anchor - flat backed stud mount.stl"
 studio = "anchor"
