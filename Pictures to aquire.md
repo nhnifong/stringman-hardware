@@ -2,7 +2,6 @@
 
 ## [Gripper](docs/gripper_build_guide.md) — replace older hardware first
 
-- [ ] **Pole and marker, glue-up** — Replace the green through-gear photos, especially the caliper reading 5.00 mm and the washer on the exposed end. Show the bottom 10 mm roughened, the new cap fully seated and the washer and bearing held up the tube while the epoxy sets. Then show the cured stack.
 - [ ] **Wrist installation** — Replace the shot with the loose gear on a separate rod. Show the capped pole entering the socket, the two helical gears meshed and the removal block seated. Keep the same gripper throughout the sequence.
 - [ ] **Back plate and lid** — The purple plate layout shows two long threaded screws. Lay out the current plate, shoulder bolts and washers. Shoot from underneath, then overhead with the levers closed, sensor lead through the curved slot and upper washers visible. Catch the drive gear meshing before the lid closes.
 - [ ] **Finger pivots** — Replace the black threaded fastener layouts at the fork and geared lever with close-ups of the shoulder bolts and lock nuts. Keep the existing pressure sensor and grip tape sequence.

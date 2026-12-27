@@ -305,8 +305,6 @@ The marker is connected to the gripper by a [27cm carbon fiber tube with a diame
 
 Put a 10x15x4 bearing onto the tube followed by a 3/8" x 7/8" steel washer. the bearing belongs *above* the washer in the final orientation, so the bearing is closer to the marker end (top) and the washer to the gear end (bottom).
 
-![](images/grip_arp/PXL_20260808_161210762.webp){ loading=lazy, width=45% }
-
 Now the marker will be attached to the top of the tube.
 
 You can either print the marker in multi color for a more durable result or print it in white and add stickers.
@@ -342,17 +340,13 @@ You can either print the marker in multi color for a more durable result or prin
 
 Prepare JB-weld Pasticweld Epoxy, a paper plate, a mixing stick, the pole with the bearing and washer in place, the marker and hang bar, and the helical gear cap.
 
-![](images/grip_arp/PXL_20260808_191224825.webp){ loading=lazy, width=45% } 
-
 Mix a small batch of epoxy according to the instructions. The remaining steps must be completed in five minutes.
 
 ![](images/grip_arp/PXL_20260808_191425561.webp){ loading=lazy, width=45% } 
-![](images/grip_arp/PXL_20260808_191455021.webp){ loading=lazy, width=45% } 
 
-Score, scratch or sand the bottom 10mm end of the tube for maximum glue adhesion. Spread epoxy onto that 10mm bottom end, then slide on the helical gear cap. Do not yet slide the washer and bearing down to the gear. Leave them up the tube while the epoxy sets. If you got them backwards, this is the last chance to slide them off and reverse them.
+Score, scratch or sand the bottom 10mm end of the tube for maximum glue adhesion. Spread epoxy onto that 10mm bottom end, then slide on the helical gear cap. Slide the washer down to the gear so the extra squeeze out makes it stick to the gear. Do not yet slide the bearing down so it stays clean while the epoxy sets.
 
-![](images/grip_arp/PXL_20260808_191533675.webp){ loading=lazy, width=45% } 
-![](images/grip_arp/PXL_20260808_191618301.webp){ loading=lazy, width=45% }
+![](images/grip_arp/gear_cap.png){ loading=lazy, width=45% } 
 
 Apply epoxy to the top 4cm of the tube. Push it into the hole at the bottom fo the marker until fully seated. Clean off excess epoxy.
 
