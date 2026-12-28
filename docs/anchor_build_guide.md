@@ -28,25 +28,33 @@ An alternative is [26-24 AWG solder seal connectors](https://www.amazon.com/dp/B
 ## Spools
 
 A full system needs three regular having fishing line, referred to below as "regular" spools and one power spool which has cable wound on it.
-Spool side A is different on the powerline spool, it has a wider center hole. 
+Spool side A is different on the powerline spool, it has a wider center hole. By convention, regular spools are usually printed in blue, and power spools are printed in orange.
 
 Attach side A to side B by aligning the tabs and twisting to lock it in place. If you printer gives a loose fit, fix these with cyanoacrylate glue.
 
 ![](images/anc_arp/spool_align.webp){ loading=lazy, width=45% }
+![](images/anc_arp/spool_tab.webp){ loading=lazy, width=45% }
 ![](images/anc_arp/spool_locked.webp){ loading=lazy, width=45% } 
 
 ### Regular spools (create 3 per system)
 
-Press the dry spool onto the motor until fully seated. twist until the holes align, secure with 3 M3x8 screws.
+Pop the support material out of the screw head pockets if you haven't already by pushing a tool through them.
 
-![](images/anc_arp/PXL_20260406_204326320.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260406_204329758.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260406_204458647.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/spool_support_push.webp){ loading=lazy, width=45% }
+![](images/anc_arp/spool_support_out.webp){ loading=lazy, width=45% }
+
+Press the spool onto the motor until fully seated. twist until the holes align, secure with 3 M3x8 screws.
+
+![](images/anc_arp/spool_motor_parts.webp){ loading=lazy, width=45% }
+![](images/anc_arp/spool_motor_seated.webp){ loading=lazy, width=45% }
+![](images/anc_arp/spool_motor_screws.webp){ loading=lazy, width=45% }
 
 Put an M4x12 screw through a 4x13x5 bearing follow by 2 M4 washers, then screw it into the 4 mm hole in the center of the spool with a dab of superglue or loctite.
 
-![](images/anc_arp/PXL_20260406_223504485.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260406_223525909.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/spool_bearing_parts.webp){ loading=lazy, width=45% }
+![](images/anc_arp/spool_bearing_stack.webp){ loading=lazy, width=45% }
+![](images/anc_arp/spool_bearing_installed.webp){ loading=lazy, width=45% }
+![](images/anc_arp/spool_bearing_side.webp){ loading=lazy, width=45% }
 
 Thats one regular spool complete. Build a total of three regular spools
 
@@ -54,7 +62,7 @@ Thats one regular spool complete. Build a total of three regular spools
 
 #### Prepare the slip ring
 
-Trim the non-spinning leads of the slip ring to 14cm, and strip to 3mm.
+Trim the non-spinning leads of the slip ring to 13cm, and strip to 3mm.
 
 ![](images/anc_arp/PXL_20261218_135429660.webp){ loading=lazy, width=45% }
 
@@ -73,6 +81,12 @@ Place the slip ring into the slip ring block and secure it using 2 M3x8 screws w
 
 Glue the 1cm abs tube (included in the kit) into the hole in the powerline spool side A. You can use a coin to press it in. 
 
+![](images/anc_arp/power_spool_tube_parts.webp){ loading=lazy, width=45% }
+![](images/anc_arp/power_spool_tube_placed.webp){ loading=lazy, width=45% }
+![](images/anc_arp/power_spool_tube_coin.webp){ loading=lazy, width=45% }
+
+Set this aside for the glue to dry completely before proceeding.
+
 ??? tip "Creating the 1cm tube"
 
     Use an "imp" pipe cutter to cut an 10 mm long peice of 10 mm diameter ABS tube. The same tube used on the marker tag of the arp gripper.
@@ -82,24 +96,24 @@ Glue the 1cm abs tube (included in the kit) into the hole in the powerline spool
 
 When dry, put 3/8 * 7/8 stainless steel washer on the plastic tube, followed by a 10x15x4 bearing.
 
-![](images/anc_arp/PXL_20260406_210115354.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260621_222728168.webp){ loading=lazy, width=45% }
+![](images/anc_arp/power_spool_bearing_parts.webp){ loading=lazy, width=45% }
+![](images/anc_arp/power_spool_bearing_fitted.webp){ loading=lazy, width=45% }
 
-Double check that the washer and blue bearing are fitted onto the protruding plastic tube, then thread the rotating wire end through the tube in the spool about half way, and using the access you still have to the back of the spool, thread the wire out the side of the spool through the wire hole. don't sinch it all the way down yet in order to leave room for the screws that secure the motor.
+Double check that the washer and blue bearing are fitted onto the protruding plastic tube, then thread the slip ring wires from its rotating side through the tube in the spool about half way, and using the access you still have to the back of the spool, thread the wire out the side of the spool through the wire hole. Ensure the two wires dont cross so they sit flat in the channel. don't sinch it all the way down yet in order to leave room for the screws that secure the motor.
 
-![](images/anc_arp/PXL_20260406_222828687.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260406_222858249.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260406_222913517.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260406_222926713.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260406_222955593.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/power_spool_wire_insert.webp){ loading=lazy, width=45% }
+![](images/anc_arp/power_spool_wire_through.webp){ loading=lazy, width=45% }
+![](images/anc_arp/power_spool_wire_loop.webp){ loading=lazy, width=45% }
+![](images/anc_arp/power_spool_wire_channel.webp){ loading=lazy, width=45% }
+![](images/anc_arp/power_spool_wire_slack.webp){ loading=lazy, width=45% }
 
 Press the motor into the spool, align the holes and secure with 3 M3x8 screws.
 Now fully seat the slip ring against the side of the spool by gently pulling the wires through.
 
-![](images/anc_arp/PXL_20260406_224446321.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260406_223012482.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260406_223116803.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260406_223140281.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/power_spool_motor_insert.webp){ loading=lazy, width=45% }
+![](images/anc_arp/power_spool_motor_screws.webp){ loading=lazy, width=45% }
+![](images/anc_arp/power_spool_motor_secured.webp){ loading=lazy, width=45% }
+![](images/anc_arp/power_spool_slip_ring_seated.webp){ loading=lazy, width=45% }
 
 !!! tip "Avoid cross threading the motor screws"
 
@@ -177,21 +191,61 @@ Flip the frame right side up. From this point on it can be very helpful to have 
 
 Install the lower spool first. Insert the plug downwards through the rectangular hole on the lower spool side of the frame. Align the motor's shaft so the gap points down and the flat sides are vertical. slide it into the slot, pulling the wire through as you go. seat it fimly in the slot, and in the bearing cup on the other side. spin and confirm it's not crooked. Secure the motor from the outside of the frame with 3 M3x8 screws.
 
-![](images/anc_arp/PXL_20261028_174002829.webp){ loading=lazy, width=45% }
-![](images/anc_arp/PXL_20261028_174035607.webp){ loading=lazy, width=45% }
-![](images/anc_arp/PXL_20261028_174046841.webp){ loading=lazy, width=45% }
-![](images/anc_arp/PXL_20261028_174145933.webp){ loading=lazy, width=45% }
+![](images/anc_arp/lower_spool_parts.webp){ loading=lazy, width=45% }
+![](images/anc_arp/lower_spool_shaft.webp){ loading=lazy, width=45% }
+![](images/anc_arp/lower_spool_thread_plug.webp){ loading=lazy, width=45% }
+![](images/anc_arp/lower_spool_slot.webp){ loading=lazy, width=45% }
+![](images/anc_arp/lower_spool_seated.webp){ loading=lazy, width=45% }
+![](images/anc_arp/lower_spool_screws.webp){ loading=lazy, width=45% }
 
-If the higher spool is a regular spool, use the printed variant of the slip ring block made for regular spools instead of slip rings. press it onto the bearing that protrudes from the unmounted spool. If the higher spool is the powerline spool, it already has a bearing block on it from a [previous step](#powerline-spools-create-1-per-system). sinch the wire down firmly by pulling it through the spool till the slip ring cannot get any closer to the spool.
+Install the upper spool next. Complete one anchor with a regular upper spool and one anchor with a powerline upper spool.
 
-![](images/anc_arp/PXL_20261028_174256659.webp){ loading=lazy, width=45% } <!-- upper spool with its bearing block on, cable/plug alongside -->
+=== "Regular upper spool"
 
-Same as the other one, thread the plug, align the shaft, and align the bearing block on the other side. secure the motor with with 3 M3x8 screws from the outside of the frame, and secure the bearing block with two M3x10 tapping screws.
+    Press the printed regular bearing block onto the bearing that protrudes from the unmounted spool.
 
-![](images/anc_arp/PXL_20261028_174332531.webp){ loading=lazy, width=45% } <!-- lowering the upper spool+motor into its slot on the other side -->
-![](images/anc_arp/PXL_20261028_174341090.webp){ loading=lazy, width=45% } <!-- both spools in, bearing block sitting in the center of the frame (before screws) -->
-![](images/anc_arp/PXL_20261028_174549104.webp){ loading=lazy, width=45% } <!-- both spools installed, bearing block secured with two screws -->
-![](images/anc_arp/PXL_20261028_174553201.webp){ loading=lazy, width=45% } <!-- outside of frame: upper motor secured with 3 screws -->
+    ![](images/anc_arp/upper_spool_parts.webp){ loading=lazy, width=45% }
+    ![](images/anc_arp/upper_spool_block.webp){ loading=lazy, width=45% }
+    ![](images/anc_arp/upper_spool_block_side.webp){ loading=lazy, width=45% }
+
+    Thread the motor's plug through the frame past the electronics, align the shaft, and align the bearing block on the other side then slide it straight down.
+
+    ![](images/anc_arp/upper_spool_thread_plug.webp){ loading=lazy, width=45% }
+    ![](images/anc_arp/upper_spool_shaft.webp){ loading=lazy, width=45% }
+    ![](images/anc_arp/upper_spool_lowering.webp){ loading=lazy, width=45% }
+    ![](images/anc_arp/upper_spool_seated.webp){ loading=lazy, width=45% }
+
+    Secure the motor with 3 M3x8 screws from the outside of the frame, and secure the bearing block with two M3x10 tapping screws.
+
+    ![](images/anc_arp/upper_spool_motor_screws.webp){ loading=lazy, width=45% }
+    ![](images/anc_arp/upper_spool_block_screws.webp){ loading=lazy, width=45% }
+    ![](images/anc_arp/upper_spool_block_secured.webp){ loading=lazy, width=45% }
+    ![](images/anc_arp/upper_spool_done.webp){ loading=lazy, width=45% }
+
+=== "Powerline upper spool"
+
+    The powerline spool already has the slip ring block on it from a [previous step](#powerline-spools-create-1-per-system). Sinch the wire down firmly by pulling it through the spool till the slip ring cannot get any closer to the spool.
+
+    ![](images/anc_arp/power_upper_spool_parts.webp){ loading=lazy, width=45% }
+
+    Thread the motor's plug through the frame past the electronics, align the shaft, and align the slip ring block on the other side then slide it straight down.
+
+    ![](images/anc_arp/power_upper_spool_shaft.webp){ loading=lazy, width=45% }
+    ![](images/anc_arp/power_upper_spool_lowering.webp){ loading=lazy, width=45% }
+    ![](images/anc_arp/power_upper_spool_seated.webp){ loading=lazy, width=45% }
+
+    Secure the motor with 3 M3x8 screws from the outside of the frame
+
+    ![](images/anc_arp/power_upper_spool_motor_screws.webp){ loading=lazy, width=45% }
+    
+    Thread the JST-PH plug from the slip ring down through the channel in the center of the frame and out near the electronics. It can remain unplugged for now.
+
+    ![](images/anc_arp/power_upper_spool_plug_channel.webp){ loading=lazy, width=45% }
+    ![](images/anc_arp/power_upper_spool_plug_out.webp){ loading=lazy, width=45% }
+    
+    Secure the slip ring block with two M3x10 tapping screws.
+
+    ![](images/anc_arp/power_upper_spool_block_secured.webp){ loading=lazy, width=45% }
 
 !!! warning "bearing block may have to be pushed away from the spool"
 
@@ -200,10 +254,11 @@ Same as the other one, thread the plug, align the shaft, and align the bearing b
     ![](images/anc_arp/PXL_20261028_174359714.webp){ loading=lazy, width=45% } <!-- close-up from above: bearing block seated between the spools -->
     ![](images/anc_arp/PXL_20261028_174431682.webp){ loading=lazy, width=45% } <!-- same close-up with a screwdriver driving a bearing block screw -->
 
-Secure the "sunglasses" to the top of the frame with 4 M3x10 tapping screws.
+The part titled "sunglasses" is a U-shaped bar which should be printed in the same color as the anchor cover (white usually). Secure the "sunglasses" to the top of the frame with 4 M3x10 tapping screws.
 
-![](images/anc_arp/PXL_20261028_174656937.webp){ loading=lazy, width=45% } <!-- side view: white "sunglasses" being placed onto the top of the frame -->
-![](images/anc_arp/PXL_20261028_174802026.webp){ loading=lazy, width=45% } <!-- top-down: sunglasses screwed on with 4 screws, frame complete -->
+![](images/anc_arp/sunglasses_part.webp){ loading=lazy, width=45% }
+![](images/anc_arp/sunglasses_top.webp){ loading=lazy, width=45% }
+![](images/anc_arp/sunglasses_side.webp){ loading=lazy, width=45% }
 
 ## Spool winding
 
