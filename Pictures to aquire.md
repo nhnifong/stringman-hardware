@@ -8,12 +8,7 @@
 
 ## [Anchor](docs/anchor_build_guide.md) — fill gaps in the sequence
 
-- [ ] **Twist lock** — Replace the opening orange spool and white ring shots with the tabs and slots visible, then the same halves locked together. Use the same colors through motor fitting and frame installation. The current sequence switches from orange to lime to blue.
+- [ ] **Consistent spool colors** — Stick to orange for the power spool and blue or black for the others.
 - [ ] **Fishing line, lower and upper spools** — The guide jumps to a wound spool. Shoot each empty spool upright in the frame with the tie-off point visible, the buntline hitch loose and then snug. Show where the line exits the sunglasses.
 - [ ] **Power cable splice** — The heat gun shot already shows the sleeves and the final shot shows the knot. Add macro shots between those steps showing the stripped hooks, interlocked pairs (brown to red, blue to black), and soldered joints before sliding the sleeves over them.
 - [ ] **Camera tilt adapter** — The red adapter is already on the camera when it first appears. Show its orientation against the camera and the mounting holes before fitting it to the frame.
-
-## Existing photos to reuse
-
-- Both splined servo gear sequences already show the shaft, gear and center screw. The slip-ring sequence shows the crimp, housing and assembled plug.
-- Eyelet assembly and installation photos are complete. Check the [installation page](docs/install_guide.md#mounting-eyelets) before publishing. The two references under the TODO still display a black ring in a round white fitting in this checkout. Point them at the updated shots and remove the stale TODO.
