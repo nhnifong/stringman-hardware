@@ -269,13 +269,16 @@ This video summarizes the process for a non powerline anchor:
 
 ![](images/anc_arp/non_powerline_spool_summary.mp4){ loading=lazy, width=45% }
 
-Power on the anchor.
+Flip the anchor onto it's back on a beanbag, plug in the upper motor, but leave the other disconnected. If this is a power anchor leave the slip ring disconnected too. Connect power to the barrel jack.
 
-![](images/anc_arp/PXL_20260621_205141146.webp){ loading=lazy, width=45% } 
+You can connect the anchor to your network in one of two ways.
 
-Begin by logging into the anchor. You can connect it to the internet either by [wifi](install_guide.md#connect-all-components-to-wifi) or ethernet using an [adapter](https://www.amazon.com/dp/B00L32UUJK). When using an ethernet adapter, the camera has to be temporarily moved out of the way to reach the USB-A port.
+1. Moving the camera out of the way to access the USB port where you can connect a [USB to ethernet adapter](https://www.amazon.com/dp/B00L32UUJK).
+2. Connect to wifi by showing a QR code to the camera after powerup as described [here](install_guide.md#connect-all-components-to-wifi).
 
-Power on the device and ssh into it with 
+![](images/anc_arp/winding_one_motor_plugged.webp){ loading=lazy, width=45% }
+
+With the anchor powered on and connected to your network, log into the anchor over ssh.
 
     ssh pi@<hostname or ip>
 
@@ -284,49 +287,69 @@ Password `Fo0bar!!`. Then run
     /opt/robot/env/bin/pip install --upgrade "nf_robot[pi]"
     /opt/robot/env/bin/qa-anchor-arp --wind-speed 0.25
 
-Follow the prompts. It will ask you to plug in one motor at a time so the ID's can be set correctly.
+Follow the prompts. It will ask you to plug in motors in a way that the ID's can be set correctly.
 
 !!! note "If you lose your connection at this step, just log back in and run the script again, it will pick up where it left off."
 
-Once motor ids are set, it prompts you to wind the spools. If you are not ready to wind a particular spool or need to skip it, answer no (n) at the prompt for that spool.
+Once motor ids are set, it prompts you to wind the spools. If you are not ready to wind a particular spool or need to skip it, answer no (n) at the prompt for that spool, you can come back to it later by running the script again.
 
 ### Fishing line spools
 
 Before winding a fishing line (regular) spool, tie the end of the line to the small tie off point on the spool with a [buntline hitch](https://www.animatedknots.com/buntline-hitch-knot).
-Hold the supply spool loosely in a clear place. Winding is pretty fast. Winding starts after answering yes (y) for a spool and pressing enter in the `/opt/robot/env/bin/qa-anchor-arp` script.
 
-When winding is finished, feed the line end out of the sunglasses from back to front, then tie a carabiner on the end with a [palomar knot](https://www.animatedknots.com/palomar-knot). If you have both colors, tie silver on the left side, and black on the right side.
+![](images/anc_arp/fishing_line_supply.webp){ loading=lazy, width=45% }
+![](images/anc_arp/fishing_line_tie_off.webp){ loading=lazy, width=45% }
+![](images/anc_arp/fishing_line_hitch_loose.webp){ loading=lazy, width=45% }
+![](images/anc_arp/fishing_line_hitch_snug.webp){ loading=lazy, width=45% }
 
-![](images/anc_arp/PXL_20260621_211402483.webp){ loading=lazy, width=45% } 
+Hold the supply spool loosely in a clear place. Winding starts after answering yes (y) for a spool and pressing enter in the `/opt/robot/env/bin/qa-anchor-arp` script.
+
+![](images/anc_arp/fishing_line_winding.mp4){ loading=lazy, width=45% }
+
+When winding is finished, feed the line end out of the sunglasses from back to front, then tie a carabiner on the end with a [palomar knot](https://www.animatedknots.com/palomar-knot). If you have both colors, tie silver on the left side, and black on the right side. That way it matches the bar colors on the marker.
+
+![](images/anc_arp/fishing_line_line_end.webp){ loading=lazy, width=45% }
+![](images/anc_arp/fishing_line_through_sunglasses.webp){ loading=lazy, width=45% }
+![](images/anc_arp/fishing_line_carabiner.webp){ loading=lazy, width=45% }
 
 ### Power line spools
 
-First, if you bought a kit and received a pre-cut length of cable with a pre-spliced connector, thread one carabiner onto the bare end of the cable now through the carabiner's small hole, and send it all the way to the other end where the JST plug is. We'll need it there later. If you just have bare cable, you can postpone this.
+Rotate the powerline spool backwards with the red and black leads wrapping around it until the tie off point is showing. cut the red and black leads about 3cm from the tie off point as shown.
 
-![](images/anc_arp/PXL_20260621_200836008.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260621_211133464.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/powerline_cut_leads.webp){ loading=lazy, width=45% }
 
 Feed the bare end of the cable into the front of the "sunglasses". Pull a lot of slack through, and then feed the cable through the spool's tie off hole in the other direction, from the back of the anchor to the front, as pictured.
 
-![](images/anc_arp/PXL_20260621_201153345.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260621_201322658.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/powerline_through_sunglasses.webp){ loading=lazy, width=45% }
+![](images/anc_arp/powerline_through_tie_off.webp){ loading=lazy, width=45% }
 
 Pull more slack through the tie off hole and tie a simple square knot. **Do not cinch it tight yet**.
 
-![](images/anc_arp/PXL_20260621_201502267.webp){ loading=lazy, width=45% } 
-
-Rotate the spool forwards and trim the slip ring wires at the point pictured. this causes them to wrap about 2/3 of the way around the spool but not reach the tie off point. This length is important.
-
-![](images/anc_arp/PXL_20260621_201624140.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/powerline_tie_off_knot.webp){ loading=lazy, width=45% }
+![](images/anc_arp/powerline_knot_rotated.webp){ loading=lazy, width=45% }
 
 #### Splice the line
+
+Place the anchor so that the grey wire and the red/black leads of the slip ring can be butted together in a helping hands or printed wire splicing jig.
+
+Collect one 2mm heat shrink, one 3mm heat shrink, and two 5mm heat shrinks. Cut the two narrow ones in half. Place a 5mm over the grey wire, and the two halves of the 3mm over the red and black wires. Set the other peices aside for later.
+
+![](images/anc_arp/splice_heat_shrink.webp){ loading=lazy, width=45% }
+![](images/anc_arp/splice_tubes_on.webp){ loading=lazy, width=45% }
 
 Splice the grey power line to the slip ring wires using solder and heat shrink. The strongest Splice is made by making a hook with the exposed wire at the end of each line, hooking each to it's partner, sqeezing it tight, then soldering it, and covering it in heat shrink.
 
  * <span class="wire-brown">Brown</span> to <span class="wire-red">Red</span>
  * <span class="wire-blue">Blue</span> to <span class="wire-black">Black</span>
 
-![](images/anc_arp/PXL_20260621_202806229.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/splice_stripped.webp){ loading=lazy, width=45% }
+![](images/anc_arp/splice_hooks.webp){ loading=lazy, width=45% }
+![](images/anc_arp/splice_joined.webp){ loading=lazy, width=45% }
+
+Shrink the 3mm tube around the individual conductors, and the 5mm tube around those.
+
+![](images/anc_arp/splice_inner_shrink.webp){ loading=lazy, width=45% }
+![](images/anc_arp/splice_complete.webp){ loading=lazy, width=45% }
 
 !!! tip "Stripping"
 
@@ -334,37 +357,45 @@ Splice the grey power line to the slip ring wires using solder and heat shrink. 
 
 Now take out the slack in the square knot enough the covered splice sits at the base of the spool, but not enough that the splice takes any of the weight. The knot should take the weight if it comes to that.
 
-![](images/anc_arp/PXL_20260621_203038488.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260621_203041310.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/powerline_knot_slack.webp){ loading=lazy, width=45% }
+![](images/anc_arp/powerline_knot_cinched.webp){ loading=lazy, width=45% }
 
 #### Wind the powerline cable
 
-Once the splice is complete, winding the powerline cable is similar to the fishing line. Unless you are experienced at winding powerline spools, run the script at a quarter of normal winding speed:
+Once the splice is complete, winding the powerline cable is similar to the fishing line. I typically put light tension on the wire by letting it slide over my thumbnail as it is wound. Unless you are experienced at winding powerline spools, run the script at a quarter of normal winding speed:
 
     /opt/robot/env/bin/qa-anchor-arp --wind-speed 0.25
 
 Answer yes (y) to the upper spool and press Enter to begin winding.
 
-When winding is complete, tie the carabiner that was threaded before to the end of the line with a [buntline hitch](https://www.animatedknots.com/buntline-hitch-knot) such that the knot takes the weight and the splice at the end is protected from any mechanical stress.
+![](images/anc_arp/powerline_winding_thumbnail.webp){ loading=lazy, width=45% }
 
-![](images/anc_arp/PXL_20260621_211243999.MP.webp){ loading=lazy, width=45% } 
-![](images/anc_arp/PXL_20260621_211348091.webp){ loading=lazy, width=45% }
+When winding is complete, confirm the slip ring is not plugged into the PCB so it's not energized, and cut the powerline to length.
 
-If you need to cut the powerline, make sure the slip ring's JST plug is not connected to the Anchor hat, so it can't possibly be energized when you cut it.
+Tie a carabiner to the end of the line with a [buntline hitch](https://www.animatedknots.com/buntline-hitch-knot) such that the knot takes the weight and the splice at the end is protected from any mechanical stress.
+
+![](images/anc_arp/powerline_carabiner_loop.webp){ loading=lazy, width=45% }
+![](images/anc_arp/powerline_carabiner_hitch.webp){ loading=lazy, width=45% }
 
 Finally, splice the JST-ZH male connector onto the end of the powerline about 5cm below the carabiner knot using the same splice technique from the other end of the powerline, and with heat shrink tubing on both the individual conductors and the outer jacket.
 
 Blue to black, brown to red.
 
+![](images/anc_arp/powerline_jst_splice_done.webp){ loading=lazy, width=45% }
+
 ### Finishing the anchor
 
 The script will prompt you to measure the friction of the motors. before answering yes to this step, pull out a 30cm of slack between the carabiner and hole and let lines hang free. Run the friction measurement.
 
-Finally the script prompts for a camera feed test, and then complete. Power off the anchor by running `sudo shutdown now` and pulling the power when the light goes off.
+Finally the script prompts for a camera feed test, and then completes. Power off the anchor by running `sudo shutdown now` and pulling the power when the light goes off.
+
+Once powered off, if this is a powerline spool, connect the slip ring's power to the PCB.
 
 Finally, make sure the black motor cables are tucked away properly in the cavity under the anchor.
 
-![](images/anc_arp/PXL_20260621_211428575.webp){ loading=lazy, width=45% } 
+![](images/anc_arp/PXL_20260621_211428575.webp){ loading=lazy, width=45% }
+
+If an ethernet adapter was used, remove it and put the camera back where it belongs and secure it with two M2.5x6 screws as shown in the section where it was originally described.
 
 Guide the lines through the holes of the face plate, sliding the face on from the front until the two side wings click past the protrusions on the 'sunglasses' part. Secure the face with a single M2.5x6 screw on the bottom.
 
