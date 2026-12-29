@@ -11,7 +11,6 @@ Major version that switched to tapping screws and new eyelet
 - New eyelet design making use of eye bolt.
 - Reduced backlash in gripper mechanism from 6mm at fingertips to 3mm by switching to shoulder bolts.
 - helical gears instead of herringbone to ease assembly.
-- M4 screw no longer required to stabilize finger drive gear, this is now printed into the frame
 - The gears on the STS3215 servos fit directly onto the servo's 25T Futaba spline.
 - Spool sides twist and lock together instead of being glued.
 - Switched to tapping screws in most locations where threads are cut into plastic.
