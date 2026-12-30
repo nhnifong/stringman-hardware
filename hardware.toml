@@ -6,12 +6,12 @@
 
 [hardware]
 family = "arpeggio"
-version = "2.0"
+version = "2.0.1"
 # Counts docs-only releases of this version: 1 is tagged arpeggio-1.0.1. Leave
 # it at 0 for a new hardware version. See "Fixing the guides" in RELEASING.md.
 docs_patch = 0
 # draft: being prepared, TODOs allowed. released: tagged, every field filled.
-status = "released"
+status = "draft"
 
 [onshape]
 document_id = "40afac911404f35487ed1e29"

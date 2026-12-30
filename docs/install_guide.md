@@ -90,7 +90,6 @@ In the two remaining corners of the room, locate a stud. It should be on the rig
 
 Mark and pre-drill the two mounting holes, then screw it to the wall with two #10 x 2-1/2 pan head screws.
 
-TODO replace these images.
 ![](images/arp_install/PXL_20260527_122818135.webp){ loading=lazy, width=45% }
 ![](images/arp_install/image_2.webp){ loading=lazy, width=45% }
 
