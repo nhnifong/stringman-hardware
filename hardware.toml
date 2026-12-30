@@ -11,13 +11,13 @@ version = "2.0"
 # it at 0 for a new hardware version. See "Fixing the guides" in RELEASING.md.
 docs_patch = 0
 # draft: being prepared, TODOs allowed. released: tagged, every field filled.
-status = "draft"
+status = "released"
 
 [onshape]
 document_id = "40afac911404f35487ed1e29"
 # An Onshape *version* (the /v/ part of a link), never a workspace (/w/). It's
 # named like the git tag; otherwise set version_name to its name in Onshape.
-version_id = "4d5ce5adcb699a973a49f4eb"
+version_id = "43233aeb71516f0cf6408c0e"
 # How closely STL meshes follow curves: the largest angle (radians) and
 # distance (mm) between the mesh and the real surface. Smaller is finer.
 stl_angle_tolerance = 0.02
@@ -41,7 +41,7 @@ element_id = "d7f6ed13e1f82fb50f9bf489"
 [pcbs]
 repo = "https://github.com/nhnifong/stringman-pcbs"
 # Tag or commit of the board revision this hardware version uses.
-ref = "d878b40"
+ref = "96a8cd2"
 
 [firmware]
 # Oldest nf_robot release that supports this hardware version.

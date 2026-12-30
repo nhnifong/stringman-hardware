@@ -4,3 +4,5 @@
 
 Once new wrist gear arrives show wrist motor installation.
 Show faceplates installed with tapping screws
+
+Installtion of new eyelets

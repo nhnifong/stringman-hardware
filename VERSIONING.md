@@ -47,12 +47,6 @@ unversioned change is how drift starts.
   describes that version. Once `main` has moved on, use a branch for that version
   (`arpeggio-1.0.x`), created from its latest tag.
 
-## Marking the hardware
-
-Emboss the version on a printed part, such as the inside of the gripper back
-plate or the anchor frame, so you can tell which guides a robot needs by
-looking at it. Record which version shipped with each kit.
-
 ## Software compatibility
 
 `hardware.toml` gives the oldest `nf_robot` release that supports this

@@ -12,6 +12,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "print/stringman_bambu.3mf"
 SETTINGS = "Metadata/model_settings.config"
+# Alternative parts that share file names with the standard ones. The project
+# holds only the standard build, so these are never used to update it.
+ALTERNATIVES = "Horn mounts"
 PATH = "{http://schemas.microsoft.com/3dmanufacturing/production/2015/06}path"
 
 
@@ -87,6 +90,8 @@ def encode(faces):
 def refresh(project, directory, output):
     sources = {}
     for path in directory.rglob("*.stl"):
+        if ALTERNATIVES in path.relative_to(directory).parts:
+            continue
         sources.setdefault(path.name, []).append(path)
     updates = {}
     checked = {}
