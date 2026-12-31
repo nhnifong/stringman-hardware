@@ -91,19 +91,19 @@ Repeat with the other finger.
 
 ## Motors
 
-Unpack the motors and save the small M2x6 tapping screws, as well as two of the m3x6 screws.
+Unpack the motors and save the small M2x6 tapping screws and the M3x6 screws. If you are using FDM printed gears, save the aluminum servo horns too.
 Plug a three wire SPOX cable into each motor. (The wire that comes in the box with the motor)
 
 ![](images/grip_arp/PXL_20261218_151545149.webp){ loading=lazy, width=45% }
 ![](images/grip_arp/PXL_20261218_151219168.webp){ loading=lazy, width=45% }
 
-### Finger drive motor
+=== "Resin printed gears"
 
-Press the included 3-wire serial servo cable into one of the sockets on the back of the motor.
+    ### Finger drive motor { data-toc-label="Finger drive motor (resin)" }
 
-![](images/grip_arp/PXL_20261219_213633957.webp){ loading=lazy, width=45% }
+    Press the included 3-wire serial servo cable into one of the sockets on the back of the motor.
 
-=== "Resin printed gear"
+    ![](images/grip_arp/PXL_20261219_213633957.webp){ loading=lazy, width=45% }
 
     You will need one motor, the finger drive gear SLA printed in rigid 4000, and one of the motor's included M3x6 screws
 
@@ -113,32 +113,68 @@ Press the included 3-wire serial servo cable into one of the sockets on the back
 
     ![](images/grip_arp/PXL_20261229_183946444.webp){ loading=lazy, width=45% }
 
-=== "FDM printed gear"
+    ### Wrist drive motor { data-toc-label="Wrist drive motor (resin)" }
+
+    On the other motor, first install the motor mounting bracket with four of the motor's included m2 tapping screws.
+
+    ![](images/grip_arp/PXL_20261231_203731165.webp){ loading=lazy, width=45% } <!-- motor with cable, resin wrist gear, bracket, four M2 tapping screws and one M3x6 screw laid out -->
+    ![](images/grip_arp/PXL_20261231_203743779.webp){ loading=lazy, width=45% } <!-- bracket placed on the motor, screws not yet in -->
+    ![](images/grip_arp/PXL_20261231_203827297.webp){ loading=lazy, width=45% } <!-- bracket secured with four screws -->
+
+    Press the wrist drive gear onto the splined shaft of the motor and secure it in with one of the motor's included M3x6 screws in the center.
+
+    ![](images/grip_arp/PXL_20261231_203845888.webp){ loading=lazy, width=45% } <!-- resin gear on the shaft, M3x6 screw going into the center -->
+    ![](images/grip_arp/PXL_20261231_203912589.webp){ loading=lazy, width=45% } <!-- resin gear secured with the center screw -->
+
+    Press the included 3-wire serial servo cable into one of the sockets on the back of the motor.
+
+    ![](images/grip_arp/PXL_20261231_203933303.webp){ loading=lazy, width=45% } <!-- cable plugged into the back of the motor -->
+
+=== "FDM printed gears"
+
+    ### Finger drive motor { data-toc-label="Finger drive motor (FDM)" }
+
+    Press the included 3-wire serial servo cable into one of the sockets on the back of the motor.
+
+    ![](images/grip_arp/PXL_20261219_213633957.webp){ loading=lazy, width=45% }
 
     The FDM gear cannot use a splined shaft. It bolts to the included alumnium servo horn instead.
 
     You will need one motor, the printed horn variant of the finger drive gear, and three of the motors included M3x6 screws.
 
+    ![](images/grip_arp/PXL_20260202_235805556.webp){ loading=lazy, width=45% } <!-- motors, servo horns and center screws laid out -->
+
     Screw the horn to the motor with one screw in the center.
 
-    Screw the printed gear to the horn with two screws on each side.
-    
-### Wrist drive motor
+    ![](images/grip_arp/PXL_20260203_000043825.webp){ loading=lazy, width=45% } <!-- horns secured on both motors with the center screw -->
 
-On the other motor, first install the motor mounting bracket with four of the motor's included m2 tapping screws.
+    Press two more M3x6 screws from the motor bag into the slots on the sides of the printed gear, then screw it into the horn, evenly by alternating from side to side until both screws are fully seated.
 
-![](images/grip_arp/PXL_20261218_151249428.webp){ loading=lazy, width=45% }
-![](images/grip_arp/PXL_20261218_151339416.webp){ loading=lazy, width=45% }
+    ![](images/grip_arp/PXL_20260331_214540392.webp){ loading=lazy, width=45% } <!-- M3x6 screw pressed into the side slot of an earlier herringbone version of the gear -->
+    ![](images/grip_arp/PXL_20260331_214646763.webp){ loading=lazy, width=45% } <!-- gear screwed down to the horn -->
 
-Press the wrist drive gear onto the splined shaft of the motor and secure it in with one of the motor's included M3x6 screws in the center.
+    ### Wrist drive motor { data-toc-label="Wrist drive motor (FDM)" }
 
-![](images/grip_arp/PXL_20261218_151359413.webp){ loading=lazy, width=45% }
-![](images/grip_arp/PXL_20261218_151414975.webp){ loading=lazy, width=45% }
-![](images/grip_arp/PXL_20261218_151433515.webp){ loading=lazy, width=45% }
+    This gear also bolts to an aluminum servo horn instead of the splined shaft. Use the bracket and gear from the Horn mounts folder.
 
-Press the included 3-wire serial servo cable into one of the sockets on the back of the motor.
+    You will need the other motor, its servo horn, the horn mount variants of the motor bracket and wrist drive gear, and three of the motor's included M3x6 screws.
 
-![](images/grip_arp/PXL_20261218_151451101.webp){ loading=lazy, width=45% }
+    First install the motor mounting bracket with four of the motor's included m2 tapping screws.
+
+    ![](images/grip_arp/PXL_20261218_151249428.webp){ loading=lazy, width=45% }
+
+    Press the servo horn onto the splined shaft of the motor and secure it with one M3x6 screw in the center.
+
+    ![](images/grip_arp/PXL_20260203_005244290.webp){ loading=lazy, width=45% } <!-- horn secured, bracket installed (earlier bracket design) -->
+
+    Place the wrist drive gear on the horn with its two outer holes lined up with the horn's threaded holes, then secure it with two M3x6 screws, one on each side of the center.
+
+    ![](images/grip_arp/PXL_20260203_005323886.webp){ loading=lazy, width=45% } <!-- wrist gear and its two M3x6 screws ready to install -->
+    ![](images/grip_arp/PXL_20260203_005434275.webp){ loading=lazy, width=45% } <!-- wrist gear secured to the horn with two screws -->
+
+    Press the included 3-wire serial servo cable into one of the sockets on the back of the motor.
+
+    ![](images/grip_arp/PXL_20261218_151451101.webp){ loading=lazy, width=45% }
 
 ## Body Assembly
 
