@@ -132,6 +132,16 @@ Plug a three wire SPOX cable into each motor. (The wire that comes in the box wi
 
 === "FDM printed gears"
 
+    FDM printed gears need these five altered parts, printed as a set. The bracket, back plate and lid replace the standard ones, which don't fit the servo horns. See the [print guide](print_guide.md#fdm-alternative-for-servo-horns) for material and settings.
+
+     * [Finger drive gear]({{ hw.stl_url("Gripper/Horn mounts/Gripper - drive gear.stl") }})
+     * [Wrist drive gear]({{ hw.stl_url("Gripper/Horn mounts/Gripper - Wrist servo helical gear.stl") }})
+     * [Motor bracket]({{ hw.stl_url("Gripper/Horn mounts/Gripper - motor bracket.stl") }})
+     * [Back plate]({{ hw.stl_url("Gripper/Horn mounts/Gripper - back plate.stl") }})
+     * [Mechanism lid]({{ hw.stl_url("Gripper/Horn mounts/Gripper - mechanism lid.stl") }})
+
+    The files have the same names as the standard parts, so keep them in a separate folder.
+
     ### Finger drive motor { data-toc-label="Finger drive motor (FDM)" }
 
     Press the included 3-wire serial servo cable into one of the sockets on the back of the motor.
