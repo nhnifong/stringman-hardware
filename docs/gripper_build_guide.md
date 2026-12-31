@@ -159,11 +159,16 @@ Separate four of the M2x6 tapping screws from the motor bag. Place them in the h
 Locate the printed back plate (the largest piece)
 Before continuing, make sure all support material has been removed from screw holes.
 
-Insert two D3 M2.5 20mm shoulder bolts into the back plate from the bottom, hold them in as you place it on the table. A bean bag can also serve as a good place to put the device while assembling it. Place two M3 washers onto the screws.
+Insert an M3x8 screw in the center hole in the back and screw it in till it cannot go any further. This provides mechanical support to the peg on the opposite side.
 
-![](images/grip_arp/PXL_20261229_184734717.webp){ loading=lazy, width=45% } <!-- back plate with two shoulder bolts, four washers and two lock nuts laid out -->
-![](images/grip_arp/PXL_20261229_184746336.webp){ loading=lazy, width=45% } <!-- underside of the back plate, both bolt heads seated -->
-![](images/grip_arp/PXL_20261229_184800542.webp){ loading=lazy, width=45% } <!-- bolts standing up through the back plate with a washer on each -->
+![](images/grip_arp/PXL_20261231_025050204.webp){ loading=lazy, width=45% } <!-- driving the M3x8 screw into the center hole in the back of the plate -->
+![](images/grip_arp/PXL_20261231_025121214.webp){ loading=lazy, width=45% } <!-- the M3x8 screw fully seated in the back of the plate -->
+
+Collect two D3 M2.5 20mm shoulder bolts, four M3 washers, and two M2 lock nuts.
+
+Insert the shoulder bolts into the back plate from the bottom, hold them in as you place it on the table. A bean bag can also serve as a good place to put the device while assembling it. Place two M3 washers onto them as shown.
+
+![](images/grip_arp/PXL_20261231_025212584.webp){ loading=lazy, width=45% } <!-- both shoulder bolts standing up through the back plate with a washer on each -->
 
 Mesh the two geared levers together in the closed position, making sure they are aligned correctly. They must remain meshed the entire time. Use a rubber band to hold them together if necessary.  
 
@@ -178,7 +183,7 @@ Feed the plug of the pressure sense wire through the smile shaped slot in back_p
 ![](images/grip_arp/PXL_20261229_184858114.webp){ loading=lazy, width=45% } <!-- levers seated, bolt ends protruding -->
 ![](images/grip_arp/fingers_onto_backplate.mp4){ loading=lazy, width=45% }
 
-Place an M3 washers over each of the two bolts after they protrude from the hole in the geared lever.
+Place an M3 washer over each of the two bolts after they protrude from the hole in the geared lever.
 
 ![](images/grip_arp/PXL_20261229_184910842.webp){ loading=lazy, width=45% } <!-- upper washers placed over the bolts -->
 

@@ -153,17 +153,13 @@ Before hanging up the gripper, connect all components to wifi and confirm everyt
 **Powered components search for a wifi QR share code with their camera**
 
 1. Plug in the gripper to the grey power line.
-2. Plug the anchors into the outlet remote switches.
-3. Power on the system with the outlet remote.
+2. Plug the anchor power supplies into the wall
+3. Power on the system with the provided remote.
 4. Show a [WiFi share code](https://qifi.org) to each component.
 
 Within about 10 seconds of booting, stringman components begin looking for a wifi share QR code using their cameras.
 
 ![](images/arp_install/image_1.webp){ loading=lazy, width=45% }
-
-!!! warning "Always plug in barrel jack first"
-
-    Anchors from before Nov 25 2026 may be permanently damaged unless the barrel jack is plugged in before the AC power. Always plug in AC power (or turn on with outlet remote) last.
 
 !!! note "Only one complete stringman robot may be on the network during this step"
     In order for the controller to discover which components belong to this particula robot, If you own another stringman, turn it off.

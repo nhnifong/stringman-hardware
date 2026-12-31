@@ -126,7 +126,19 @@ Assemble a Raspberry Pi 3A+ with a Stringman imaged SD card and single heat sink
 
 ![](images/anc_arp/PXL_20260925_180133525.webp){ loading=lazy, width=45% }
 
-Press a Stringman Anchor Hat onto the pi.
+Solder a spring antenna onto the QIACHIP RX480E-1A receiver and solder the receiver to the stringman anchor hat as shown.
+
+### Pair the receiver
+
+The receiver works with any 433mhz learning code remote.
+
+Before connecting the anchor hat to a raspberry pi, bind the receiver to two buttons on the remote that will turn the system on and off.
+
+Connect power to the hat's barrel jack. Press the button near the barrel jack three times to place the receiver in latching mode. You should see it's light flashing. press the button you will use to turn on the system, followed by the button you will use to turn it off. The receiver is now bound, remove the power and wait about 20 seconds for the hat's capacitors to discharge. 
+
+### Install the hat on the pi
+
+Press the anchor hat onto the pi.
 Put cylindrical spacers in the corners between the two boards and insert two M2.5x18 screws in the holes at the corners, through the hat, spacers, and pi.
 
 Under the barrel jack, wedge an "odd spacer 2". the part looks like a single peg lego piece and supports the barrel jack so it can't bend the hat down when you push a plug into it.
