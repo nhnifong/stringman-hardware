@@ -1,4 +1,8 @@
-"""Compare the Bambu project with exported binary STLs. Requires NumPy."""
+"""Update the Bambu project's meshes from the exported STLs. Requires NumPy.
+
+Rewrites print/stringman_bambu.3mf in place. Close it in Bambu Studio first, or
+Studio may save its old copy over the update. Use --preview to only list changes.
+"""
 import argparse
 import copy
 import re
@@ -87,7 +91,7 @@ def encode(faces):
     return f"<mesh>\n    <vertices>\n{points}    </vertices>\n    <triangles>\n{tris}    </triangles>\n   </mesh>".encode()
 
 
-def refresh(project, directory, output):
+def refresh(project, directory, output, preview=False):
     sources = {}
     for path in directory.rglob("*.stl"):
         if ALTERNATIVES in path.relative_to(directory).parts:
@@ -140,20 +144,35 @@ def refresh(project, directory, output):
                 total = sum(int(p.find("mesh_stat").get("face_count")) for p in obj.findall("part"))
                 obj.find("metadata[@face_count]").set("face_count", str(total))
         print(f"Checked {len(checked)} STL meshes. {len(updates)} model files changed.")
-        if output:
-            if updates:
-                updates[SETTINGS] = ET.tostring(settings, encoding="utf-8", xml_declaration=True)
-            with ZipFile(output, "x") as dest:
+        if preview:
+            print("Preview only: nothing was written.")
+            return
+        if not updates and not output:
+            print("The project is already up to date.")
+            return
+        if updates:
+            updates[SETTINGS] = ET.tostring(settings, encoding="utf-8", xml_declaration=True)
+        target = output or project
+        if output and output.exists():
+            raise FileExistsError(f"Already exists: {output}")
+        # Write beside the target and swap it in, so a failure leaves it intact.
+        partial = target.with_name(target.name + ".partial")
+        try:
+            with ZipFile(partial, "w") as dest:
                 for entry in archive.infolist():
                     name = entry.filename
                     dest.writestr(copy.copy(entry), updates[name] if name in updates else archive.read(entry))
-            print(f"Wrote {output}. Check bed contact, orientation and clearance before slicing.")
+            partial.replace(target)
+        finally:
+            partial.unlink(missing_ok=True)
+        print(f"Wrote {target}. Check bed contact, orientation and clearance before slicing.")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--project", type=Path, default=PROJECT)
     parser.add_argument("--stls", type=Path, default=ROOT / "cad/stl")
-    parser.add_argument("--output", type=Path, help="New 3MF file. Omit to preview changes.")
+    parser.add_argument("--output", type=Path, help="Write to this new file instead of updating the project.")
+    parser.add_argument("--preview", action="store_true", help="List the changes without writing anything.")
     args = parser.parse_args()
-    refresh(args.project, args.stls, args.output)
+    refresh(args.project, args.stls, args.output, args.preview)
