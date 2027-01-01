@@ -86,14 +86,18 @@ Repeat with the other anchor in the opposite corner.
 
 ### Mounting Eyelets
 
-In the two remaining corners of the room, locate a stud. It should be on the right wall when facing the corner, unless this corner of the work area is flat, then you just mount it however you can manage.
+In the two remaining corners of the room, locate a stud. Try to place it should be on the right wall when facing the corner, but just about any place will do as long as it's solid. This position defines one corner of your work area.
 
 Mark and pre-drill the two mounting holes, then screw it to the wall with two #10 x 2-1/2 pan head screws.
 
-![](images/arp_install/PXL_20260527_122818135.webp){ loading=lazy, width=45% }
-![](images/arp_install/image_2.webp){ loading=lazy, width=45% }
+![](images/arp_install/eyelet_drill.webp){ loading=lazy, width=45% }
+![](images/arp_install/eyelet_screws.webp){ loading=lazy, width=45% }
+![](images/arp_install/eyelet_mounted.webp){ loading=lazy, width=45% }
 
 When facing the eyelet, look to anchor to your right. Take the carabiner from it's left line and pull it to you, put it through the eyelet from back to front, then pull it down to a level you can reach without a ladder.
+
+![](images/arp_install/eyelet_carabiner.webp){ loading=lazy, width=45% }
+![](images/arp_install/eyelet_threaded.webp){ loading=lazy, width=45% }
 
 ### Mounting to structural columns
 
