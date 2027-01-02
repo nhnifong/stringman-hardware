@@ -4,7 +4,8 @@
     export ONSHAPE_ACCESS_KEY=... ONSHAPE_SECRET_KEY=...   # from dev-portal.onshape.com
     python tools/onshape_export.py --list      # tabs, parts and configuration inputs in that version
     python tools/onshape_export.py --dry-run   # match every [[stl]] and [[step]] to Onshape, download nothing
-    python tools/onshape_export.py             # replace cad/stl/ and cad/step/, write cad/export.json
+    python tools/onshape_export.py             # update cad/stl/ and cad/step/, write cad/export.json
+    python tools/onshape_export.py --all       # the same, but download unchanged files too
 
 Only ever exports from a version (/v/), never a workspace, so the files can't
 pick up edits made after the version was created. Each file comes from one
@@ -15,6 +16,11 @@ tools/check.py refuses files that don't match.
 Onshape plans have a yearly API request quota, so STLs are downloaded as one
 zip per part studio and configuration. --no-step skips the STEP files, which
 need several requests each.
+
+Files are kept, not downloaded again, when neither their part studio nor their
+entry in hardware.toml changed since they were exported. Onshape only reports
+changes per tab, so a change to one part downloads every STL from its studio.
+A STEP is still kept if every part in it has an STL that came back identical.
 """
 
 import argparse
@@ -157,12 +163,67 @@ def studio_element(m: dict, entry: dict, problems: list[str]) -> str | None:
     return eid
 
 
-def check_rollback(api: Onshape, m: dict, problems: list[str]):
+def element_microversions(api: Onshape, m: dict) -> dict[str, str | None]:
+    """Every tab in the version, with the id of the last change made to it."""
+    elements = api.json("GET", f"/documents{version_path(m)}/elements")
+    return {e["id"]: e.get("microversionId") for e in elements}
+
+
+def fingerprint(m: dict, entry: dict, microversions: dict[str, str | None]) -> str | None:
+    """Identifies everything that decides an exported file's contents; None if that isn't known."""
+    eid = m.get("studio", {}).get(entry.get("studio"), {}).get("element_id")
+    if not microversions.get(eid):
+        return None
+    source = {k: entry.get(k) for k in ("part", "parts", "configuration", "configuration_name", "copies")}
+    source |= {"document": m["onshape"]["document_id"], "element": eid, "microversion": microversions[eid]}
+    if entry["file"].endswith(".stl"):
+        source["tolerances"] = [m["onshape"]["stl_angle_tolerance"], m["onshape"]["stl_chord_tolerance"]]
+    return hashlib.sha256(json.dumps(source, sort_keys=True).encode()).hexdigest()
+
+
+def intact_sources() -> dict[str, str]:
+    """The recorded fingerprint of each file in cad/ that is still exactly as exported."""
+    if not mf.EXPORT_RECORD.exists():
+        return {}
+    record = json.loads(mf.EXPORT_RECORD.read_text())
+    sources = {}
+    for rel, source in record.get("sources", {}).items():
+        path = mf.ROOT / "cad" / rel
+        if path.is_file() and sha256(path) == record["files"].get(rel):
+            sources[rel] = source
+    return sources
+
+
+def step_parts_digest(m: dict, step: dict, stl_dir: Path) -> str | None:
+    """Identifies the shapes in a STEP by the STLs of its parts; None if they don't cover all of it."""
+    digests = []
+    for name in step.get("parts", []):
+        stls = [s for s in m["stl"] if (s["studio"], s["part"]) == (step["studio"], name)
+                and s.get("configuration", "") == step.get("configuration", "")
+                and "configuration_name" not in s and "copies" not in s]  # only one copy gets an STL
+        if not stls:
+            return None
+        digests.append(sha256(stl_dir / stls[0]["file"]))
+    return hashlib.sha256(json.dumps([step["parts"], digests]).encode()).hexdigest() if digests else None
+
+
+def intact_step_parts() -> dict[str, str]:
+    """The recorded step_parts_digest of each STEP in cad/ that is still exactly as exported."""
+    if not mf.EXPORT_RECORD.exists():
+        return {}
+    record = json.loads(mf.EXPORT_RECORD.read_text())
+    return {rel: digest for rel, digest in record.get("step_parts", {}).items()
+            if (mf.ROOT / "cad" / rel).is_file() and sha256(mf.ROOT / "cad" / rel) == record["files"].get(rel)}
+
+
+def check_rollback(api: Onshape, m: dict, used: set[str], tabs: set[str], problems: list[str]) -> set[str]:
     """Versions freeze each part studio's rollback bar, and exports can't override it.
 
     Features below the bar would be silently missing, so refuse to export them.
+    Returns the studios whose features refer to another tab (a derived part, a
+    custom feature): those can change without their own tab changing.
     """
-    used = {e.get("studio") for e in m["stl"] + m.get("step", [])}
+    linked = set()
     for key, st in m.get("studio", {}).items():
         if key not in used or not mf.is_set(st.get("element_id")):
             continue
@@ -172,13 +233,21 @@ def check_rollback(api: Onshape, m: dict, problems: list[str]):
         if 0 <= at < total:
             problems.append(f"studio {key!r} is rolled back to feature {at} of {total} in this Onshape version. "
                             "Roll it to the end, create a new version and use that version's id")
+        text = json.dumps(data)
+        if any(tab in text for tab in tabs - {st["element_id"]}):
+            linked.add(key)
+    return linked
 
 
-def resolve(api: Onshape, m: dict) -> tuple[list[dict], list[dict]]:
-    """Find the Onshape part(s) for each [[stl]] and [[step]] entry; stop on anything missing or ambiguous."""
+def resolve(api: Onshape, m: dict, stl_entries: list[dict], step_entries: list[dict],
+            tabs: set[str]) -> tuple[list[dict], list[dict], set[str]]:
+    """Find the Onshape part(s) for the given [[stl]] and [[step]] entries; stop on anything missing or ambiguous.
+
+    Also returns the studios that depend on other tabs (see check_rollback).
+    """
     cache: dict[tuple[str, str], list] = {}
     problems: list[str] = []
-    check_rollback(api, m, problems)
+    linked = check_rollback(api, m, {e.get("studio") for e in stl_entries + step_entries}, tabs, problems)
     copies = {(s["studio"], s["part"]): s["copies"] for s in m["stl"] if "copies" in s}
 
     def lookup(eid: str, config: str) -> list:
@@ -197,7 +266,7 @@ def resolve(api: Onshape, m: dict) -> tuple[list[dict], list[dict]]:
 
     stls = []
     configurations = {}
-    for s in m["stl"]:
+    for s in stl_entries:
         eid = studio_element(m, s, problems)
         if eid and (label := s.get("configuration_name")):
             if eid not in configurations:
@@ -219,7 +288,7 @@ def resolve(api: Onshape, m: dict) -> tuple[list[dict], list[dict]]:
             stls.append({**s, "element_id": eid, "part_id": ids[0]})  # copies are identical: print one file
 
     steps = []
-    for s in m.get("step", []):
+    for s in step_entries:
         eid = studio_element(m, s, problems)
         if not eid:
             continue
@@ -234,7 +303,7 @@ def resolve(api: Onshape, m: dict) -> tuple[list[dict], list[dict]]:
 
     if problems:
         sys.exit("Couldn't match hardware.toml to Onshape:\n  " + "\n  ".join(problems))
-    return stls, steps
+    return stls, steps, linked
 
 
 def stl_groups(stls: list[dict]) -> list[list[dict]]:
@@ -309,6 +378,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--list", action="store_true", help="list tabs, parts and configurations, then stop")
     parser.add_argument("--dry-run", action="store_true", help="match parts without downloading")
+    parser.add_argument("--all", action="store_true", help="download every file, even if its studio hasn't changed")
     parser.add_argument("--no-step", action="store_true", help="skip STEP exports (keeps the current ones)")
     parser.add_argument("--allow-name-mismatch", action="store_true",
                         help="export even if the Onshape version's name isn't what hardware.toml expects")
@@ -321,19 +391,52 @@ def main():
         list_contents(api, m)
         return
 
-    stls, steps = resolve(api, m)
-    print(f"Matched {len(stls)} STLs and {len(steps)} STEPs.")
+    microversions = element_microversions(api, m)
+    recorded = intact_sources()
+    sources = {}  # for the new record: each file's path under cad/ and its fingerprint
+    kept = []
+    wanted = {"stl": [], "step": []}
+    for kind in wanted:
+        for entry in m.get(kind, []):
+            rel = f"{kind}/{entry['file']}"
+            source = fingerprint(m, entry, microversions)
+            if source and recorded.get(rel) == source and not args.all:
+                kept.append(rel)
+                sources[rel] = source
+            elif kind == "step" and args.no_step:
+                # The old file stays. Keep its old fingerprint too, so a later run sees it's out of date.
+                if rel in recorded:
+                    sources[rel] = recorded[rel]
+            else:
+                wanted[kind].append(entry)
+                sources[rel] = source
+
+    stls, steps, linked = resolve(api, m, wanted["stl"], wanted["step"], set(microversions))
+    for kind, entries in wanted.items():
+        for entry in entries:
+            rel = f"{kind}/{entry['file']}"
+            if entry["studio"] in linked or not sources[rel]:
+                del sources[rel]  # can't tell when it changes: download it every time
+    for key in sorted(linked):
+        print(f"Studio {key!r} uses other tabs, so its files are downloaded every time.")
+    print(f"Matched {len(stls)} STLs and {len(steps)} STEPs to download; {len(kept)} files are unchanged.")
     if args.dry_run:
+        for rel in kept:
+            print(f"  keep cad/{rel}")
         for p in stls:
             print(f"  stl  {p['studio']:<10} {p['part_id']:<8} {p.get('configuration', '') or '(default)'} -> cad/stl/{p['file']}")
         for s in steps:
             print(f"  step {s['studio']:<10} {len(s['part_ids'])} parts {s.get('configuration', '') or '(default)'} -> cad/step/{s['file']}")
+        print(f"Used {api.requests} requests.")
         return
 
     # Build the new cad/ beside the old one and swap it in at the end, so a
     # failed export leaves the previous files and record untouched.
     with tempfile.TemporaryDirectory(dir=mf.ROOT / "cad") as tmp:
         tmp = Path(tmp)
+        for rel in kept:
+            (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(mf.ROOT / "cad" / rel, tmp / rel)
         groups = stl_groups(stls)
         for n, group in enumerate(groups, start=1):
             config = group[0].get("configuration") or "default configuration"
@@ -349,11 +452,22 @@ def main():
                 "Print the matching motor bracket, back plate and mechanism lid with the\n"
                 "default settings in the print guide. Print one of each part.\n"
             )
+        step_parts = intact_step_parts()  # carried over for every STEP that isn't replaced below
         if args.no_step:
             if mf.STEP_DIR.exists():
-                shutil.copytree(mf.STEP_DIR, tmp / "step")
+                shutil.copytree(mf.STEP_DIR, tmp / "step", dirs_exist_ok=True)
         else:
             for n, s in enumerate(steps, start=1):
+                rel = f"step/{s['file']}"
+                digest = step_parts_digest(m, s, tmp / "stl")
+                if digest and step_parts.get(rel) == digest and not args.all:
+                    print(f"[STEP {n}/{len(steps)}] {s['file']}: its parts are unchanged, keeping it")
+                    (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(mf.ROOT / "cad" / rel, tmp / rel)
+                    continue
+                step_parts.pop(rel, None)
+                if digest:
+                    step_parts[rel] = digest
                 print(f"[STEP {n}/{len(steps)}] {s['file']} (Onshape translates these in the background; can take minutes)")
                 export_step(api, m, s, tmp / "step" / s["file"])
 
@@ -366,6 +480,9 @@ def main():
                 f.relative_to(tmp).as_posix(): sha256(f)
                 for f in sorted(tmp.rglob("*")) if f.is_file()
             },
+            # What each file was made from, so the next export can skip unchanged ones.
+            "sources": dict(sorted(sources.items())),
+            "step_parts": {rel: d for rel, d in sorted(step_parts.items()) if (tmp / rel).exists()},
         }
         for name in ("stl", "step"):
             shutil.rmtree(mf.ROOT / "cad" / name, ignore_errors=True)

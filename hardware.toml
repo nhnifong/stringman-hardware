@@ -17,7 +17,7 @@ status = "draft"
 document_id = "40afac911404f35487ed1e29"
 # An Onshape *version* (the /v/ part of a link), never a workspace (/w/). It's
 # named like the git tag; otherwise set version_name to its name in Onshape.
-version_id = "eefa1d796f43bf9d8b8bcc47"
+version_id = "dfe26e2a5f499c6ce3cd574f"
 # How closely STL meshes follow curves: the largest angle (radians) and
 # distance (mm) between the mesh and the real surface. Smaller is finer.
 stl_angle_tolerance = 0.02

@@ -22,7 +22,9 @@ Releasing `arpeggio-1.1`, for example:
        python tools/onshape_export.py --dry-run   # every entry matched?
        python tools/onshape_export.py
 
-   This replaces `cad/stl/` and `cad/step/`, and writes `cad/export.json`.
+   This updates `cad/stl/` and `cad/step/`, and writes `cad/export.json`. To
+   save API requests, files from part studios that haven't changed since the
+   last export are kept; `--all` downloads everything.
    Use `git diff --stat cad/` to see which parts changed.
 
 4. **Remake the print files** in `print/` if any STL in them changed. The
